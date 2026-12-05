@@ -3,342 +3,408 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Unlock Relief Rally — IPO Lockup Thesis</title>
+<title>Unlock Relief Rally · Becky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root{
-    --bg:#f7f5f0; --paper:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#e3dfd6;
-    --main:#2f6f5e; --big:#2f6f5e; --small:#9cc3b6; --sag:#b4462b; --control:#4a6a8a;
-    --ok:#2f7d4f; --bad:#b4462b; --warn:#a37a12;
+    --ink:#16202c; --body:#2b3440; --muted:#7a828c; --rule:#e5e7ea; --soft:#f4f5f7;
+    --navy:#1f3a5f; --navy-2:#5b7aa3; --navy-3:#b9c7da; --coral:#d1495b; --gold:#c08a2e; --green:#2e7d5b;
+    --side:250px;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
-  .wrap{max-width:980px;margin:0 auto;padding:48px 24px 80px}
-  header .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:44px;line-height:1.1;margin:8px 0 18px}
-  .thesis{font-family:Georgia,serif;font-size:21px;line-height:1.5;border-left:3px solid var(--main);
-          padding:4px 0 4px 18px;margin:0 0 22px}
-  .meta{font-size:13px;color:var(--muted)}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-  .pill{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--paper)}
-  .pill b{font-weight:600}
-  .holding{color:var(--ok)} .BROKEN{color:var(--bad)} .check,.na{color:var(--warn)}
-  nav{position:sticky;top:0;background:rgba(247,245,240,.94);backdrop-filter:blur(6px);
-      border-bottom:1px solid var(--line);z-index:5}
-  nav .in{max-width:980px;margin:0 auto;padding:10px 24px;display:flex;gap:18px;overflow-x:auto;font-size:13px}
-  nav a{color:var(--muted);text-decoration:none;white-space:nowrap} nav a:hover{color:var(--ink)}
-  section{margin-top:56px;scroll-margin-top:50px}
-  h2{font-family:Georgia,serif;font-weight:600;font-size:26px;margin:0 0 6px}
-  h2 .n{color:var(--main);margin-right:8px}
-  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px}
-  .card p:first-child{margin-top:0} .card p:last-child{margin-bottom:0}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-  .tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-  .tile .v{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
-  .tile .l{font-size:12px;color:var(--muted)}
-  .chartbox{position:relative;height:330px} .chartbox.sm{height:260px}
-  .cap{font-size:13px;color:var(--muted);margin-top:10px}
-  table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-  th{text-align:left;font-weight:600;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;
-     border-bottom:1px solid var(--line);padding:8px 6px}
-  td{border-bottom:1px solid #f0ede6;padding:7px 6px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--body);font:15.5px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+  .mono,td.num,th.num{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* sidebar */
+  aside{position:fixed;top:0;left:0;bottom:0;width:var(--side);border-right:1px solid var(--rule);
+        padding:34px 26px;display:flex;flex-direction:column;gap:26px;background:#fff;overflow-y:auto}
+  .brand .t{font-family:"Source Serif 4",Georgia,serif;font-size:22px;line-height:1.15;color:var(--ink);font-weight:600}
+  .brand .s{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .toc{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+  .toc a{display:flex;gap:10px;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;
+         color:var(--muted);text-decoration:none;font-size:14px}
+  .toc a span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--navy-3);padding-top:2px}
+  .toc a:hover{color:var(--ink)}
+  .toc a.active{color:var(--ink);border-left-color:var(--coral);font-weight:500}
+  .toc a.active span{color:var(--coral)}
+  .status{font-size:12.5px;color:var(--muted)}
+  .status h4{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
+  .status .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dotted var(--rule)}
+  .status .row b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--muted)}
+  .dot.holding{background:var(--green)} .dot.BROKEN{background:var(--coral)} .dot.na{background:var(--gold)}
+  .side-foot{margin-top:auto;font-size:11.5px;color:var(--muted)}
+
+  /* main */
+  main{margin-left:var(--side);max-width:900px;padding:56px 64px 100px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--coral);letter-spacing:.04em}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:40px;line-height:1.12;color:var(--ink);margin:10px 0 22px}
+  .lede{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.55;color:var(--ink);margin:0 0 14px}
+  .meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+  section{padding-top:52px;margin-top:52px;border-top:1px solid var(--rule)}
+  h2{display:flex;align-items:baseline;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;
+     font-size:27px;color:var(--ink);margin:0 0 18px}
+  h2 .n{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--coral);font-weight:500}
+  h3{font-size:15px;color:var(--ink);margin:26px 0 6px;font-weight:600}
+  p{margin:0 0 14px}
+  a{color:var(--navy);text-decoration-color:var(--navy-3);text-underline-offset:3px}
+  .fig{margin:26px 0 8px}
+  .fig .ttl{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+  .fig .ttl .mono{color:var(--coral);font-weight:500;margin-right:8px}
+  .chartbox{position:relative;height:340px} .chartbox.sm{height:250px}
+  .cap{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:22px 0 10px}
+  .kpi{padding:14px 14px 14px 0}
+  .kpi+.kpi{padding-left:16px;border-left:1px solid var(--rule)}
+  .kpi .v{font-family:"IBM Plex Mono",monospace;font-size:24px;color:var(--ink)}
+  .kpi .l{font-size:12px;color:var(--muted)}
+  .facts{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+  .facts div{padding:14px 16px 14px 0} .facts div+div{border-left:1px solid var(--rule);padding-left:16px}
+  .facts .big{font-family:"IBM Plex Mono",monospace;font-size:22px;color:var(--ink)}
+  .facts .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-weight:500;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;
+     border-bottom:1px solid var(--ink);padding:8px 8px 6px 0}
+  td{border-bottom:1px solid var(--rule);padding:7px 8px 7px 0}
   td.num,th.num{text-align:right}
-  .tag{font-size:11px;padding:2px 7px;border-radius:99px;background:#f1ece4;white-space:nowrap}
-  .tag.trade{background:#dcece6;color:var(--main)} .tag.control{background:#e1e8ef;color:var(--control)}
-  .tag.open{background:#2f6f5e;color:#fff} .tag.today{background:#a37a12;color:#fff}
-  .scroll{max-height:400px;overflow:auto}
-  ul.rules{padding-left:0;list-style:none;margin:0}
-  ul.rules li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-  ul.rules li:last-child{border:0}
-  ul.rules .st{min-width:100px;font-weight:600;font-size:13px}
-  .small{font-size:13px;color:var(--muted)}
+  td.num{font-size:12.5px}
+  .scroll{max-height:380px;overflow:auto}
+  .lbl-s{font-size:11.5px;color:var(--muted)}
+  .pos{color:var(--green)} .neg{color:var(--coral)}
+  .st-open{color:var(--navy);font-weight:600} .st-today{color:var(--gold);font-weight:600} .st-ctrl{color:var(--navy-2)} .st-up{color:var(--muted)}
+  ol.rules{list-style:none;padding:0;margin:0;counter-reset:r}
+  ol.rules li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  ol.rules li:first-child{border-top:2px solid var(--ink)}
+  ol.rules .st{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500}
+  ol.rules .st small{display:block;font-family:"IBM Plex Sans";color:var(--muted);font-size:11.5px;font-weight:400}
+  .holding{color:var(--green)} .BROKEN{color:var(--coral)} .na{color:var(--gold)}
+  .aside-note{border-left:2px solid var(--gold);padding:2px 0 2px 16px;color:var(--body);font-size:14.5px;margin:18px 0}
   .empty{padding:30px;text-align:center;color:var(--muted)}
-  a{color:var(--control)}
-  code{font-size:13px}
-  footer{margin-top:64px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
-  @media(max-width:760px){.grid2{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+  footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
+
+  @media(max-width:900px){
+    aside{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule);padding:22px}
+    .toc{display:flex;flex-wrap:wrap;border:0;gap:4px 14px}.toc a{padding:2px 0;border:0}
+    .side-foot{display:none}
+    main{margin-left:0;padding:32px 22px 80px}
+    .two,.facts{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
+    .facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  }
 </style>
 </head>
 <body>
-<nav><div class="in">
-  <a href="#thesis">Thesis</a><a href="#horizon">Time horizon</a><a href="#tracker">Tracker</a>
-  <a href="#wrongif">Wrong-if</a><a href="#alpha">Alpha &amp; cost</a><a href="#macro">Macro</a><a href="#method">Method &amp; data</a>
-</div></nav>
 
-<div class="wrap">
-<header>
-  <div class="kicker">Final project · Investment thesis · Becky</div>
-  <h1>The Unlock Relief Rally</h1>
-  <p class="thesis">The market over-anticipates the selling pressure from IPO lockup expirations: newly listed stocks sag in
-  the weeks before the unlock, then rebound when it passes and the feared selling turns out smaller than priced. So buying
-  2025–26 IPOs at the close two days before expiry and selling two days after, hedged with QQQ, earns alpha.</p>
-  <div class="meta">Inception <b id="m-inc">2026-12-04</b> · prices through <b id="m-last">–</b> · rebuilt <span id="m-gen">–</span></div>
-  <div class="pills" id="pills"></div>
-</header>
+<aside>
+  <div class="brand">
+    <div class="t">Unlock Relief Rally</div>
+    <div class="s">Becky · Final project thesis<br>Algorithmic Trading, Fall 2026</div>
+  </div>
+  <ul class="toc" id="toc">
+    <li><a href="#top"><span>00</span>Summary</a></li>
+    <li><a href="#thesis"><span>01</span>Thesis</a></li>
+    <li><a href="#horizon"><span>02</span>Time horizon</a></li>
+    <li><a href="#tracker"><span>03</span>Tracker</a></li>
+    <li><a href="#wrongif"><span>04</span>Wrong-if</a></li>
+    <li><a href="#alpha"><span>05</span>Alpha &amp; cost</a></li>
+    <li><a href="#macro"><span>06</span>Macro</a></li>
+    <li><a href="#method"><span>07</span>Data &amp; method</a></li>
+  </ul>
+  <div class="status">
+    <h4>Live status</h4>
+    <div class="row">Prices through <b id="m-last">–</b></div>
+    <div class="row">Inception <b id="m-inc">2026-12-04</b></div>
+    <div class="row">Open positions <b id="s-open">–</b></div>
+    <div id="pills" style="margin-top:10px"></div>
+  </div>
+  <div class="side-foot">Rebuilt nightly by GitHub Actions<br><span id="m-gen" class="mono">–</span></div>
+</aside>
+
+<main>
+<div id="top">
+  <div class="eyebrow">INVESTMENT THESIS · CHECKPOINT 1</div>
+  <h1>Buying the IPO lockup expiry, not shorting it</h1>
+  <p class="lede">I think the market over-prepares for IPO lockup expirations. Newly listed stocks sag in the weeks before the
+  unlock, then bounce once the date passes and the selling turns out smaller than people feared. So I buy 2025–26 IPOs at the
+  close two days before the unlock, sell two days after, and hedge with QQQ.</p>
+  <div class="meta">Long the IPO · short β × QQQ · 4-day hold · 135 IPOs in the universe</div>
+</div>
 
 <section id="thesis">
   <h2><span class="n">01</span>Thesis</h2>
-  <p class="sub">Which risk is mispriced, and why.</p>
-  <div class="card">
-    <p><b>The mispriced risk: expected unlock supply is <i>overestimated</i>.</b> A lockup expiry is the best-advertised supply
-    event in equities. The date is in the prospectus, on every lockup calendar, and in the news for weeks. Holders
-    who fear the dump sell early, and traders short ahead of it, so the price sags in the run-up. But eligible shares aren't
-    sold shares: no new stock is created and nobody has to sell. Affiliates sell under Rule 144 volume limits and pre-set
-    10b5-1 plans, VCs often distribute slowly, and many holders wait for tax or blackout timing. When the date passes without
-    the dump the market priced in, early sellers and shorts cover, and the stock rebounds.</p>
-    <p><b>Why it isn't arbitraged away.</b> The classic finding is a <i>decline</i> at lockup expiry (Field &amp; Hanka, 2001).
-    That's exactly why traders now lean the other way ahead of the date, which turns the old effect into an overshoot.
-    The relief trade lasts four days in thin, volatile names, so it's capacity-limited and hard to scale. Its event-by-event
-    noise is also high enough to scare off anyone without a large sample of events.</p>
-    <p><b>The trade:</b> for each 2025–26 US IPO (≥ $500M market cap; spin-offs, relistings, SPAC mergers, funds and ETFs excluded),
-    buy at the close of day −2 and sell at the close of day +2, where day 0 is the first trading day on or after the lockup
-    expiry. Hedge with a short position in QQQ sized to the stock's beta, and equal-weight across live events. It's long-only in the IPO, so <b>no hard-to-borrow shorting</b>.</p>
-    <p><b>How I got here, honestly.</b> I started with the textbook short: short into the unlock. My event study of 96 unlocks
-    from LSEG data rejected it. Prices were flat over the final three weeks, the decline had happened <i>earlier</i>, and the
-    unlock date itself brought a rebound. The relief-rally rule was chosen <i>after</i> seeing that data, so the backtest below
-    is in-sample. The live record from inception (December 4, 2026) on is the real test. That's also consistent with Goldman's
-    finding that recent IPOs have recovered faster than usual after lockup expiry.</p>
-    <p><b>Secondary test: index demand.</b> Nasdaq's 2026 fast-entry rule adds mega-IPOs to the Nasdaq-100 within 15 trading
-    days. Their float-capped weights are reset at quarterly reviews, not on unlock day. Index members (e.g. Anthropic, whose
-    first major tranche unlocks December 15) are tracked as a <span class="tag control">control</span> group and not traded.</p>
-  </div>
+  <p>When a company goes public, insiders, employees and VCs usually agree not to sell for about 180 days. The end of that lockup
+  is probably the most advertised supply event in the stock market. The date is in the prospectus, it shows up on every lockup
+  calendar, and this year the financial press has covered the SpaceX, Cerebras and Anthropic "lockup cliffs" for weeks.</p>
+  <p>My view is that all that attention makes the market <b>overestimate</b> how much stock actually hits the market. Holders who
+  are nervous about the dump sell early, and traders short ahead of it, which is why the price sags in the run-up. But an unlock
+  only makes shares <i>eligible</i> to sell. Nothing new is issued and nobody is forced out. Executives sell slowly under Rule 144
+  limits and 10b5-1 plans, VCs tend to distribute over months, and plenty of holders wait for tax or blackout timing. When the date
+  comes and goes without the flood, the early sellers and shorts have to buy back, and the stock rebounds.</p>
+
+  <h3>Why the edge can still exist</h3>
+  <p>The classic academic result is that stocks <i>fall</i> at lockup expiry (Field &amp; Hanka, 2001). Because everyone learned that,
+  people now position for the drop early, and I think they overshoot. The rebound is short, a few days in thin and volatile names, so
+  it doesn't scale to big money. Single trades are also noisy enough that you only see the pattern across many events.</p>
+
+  <h3>The trade</h3>
+  <p>For each US IPO since May 2025 with at least $500M market cap (excluding spin-offs, relistings, SPAC mergers, funds and ETFs),
+  I buy at the close of day −2 and sell at the close of day +2. Day 0 is the first trading day on or after the lockup expiry. I hedge
+  each position with a QQQ short sized to the stock's beta, and positions are equal-weighted. Since I'm long the IPO, I don't need to
+  borrow hard-to-borrow shares.</p>
+
+  <div class="aside-note"><b>How I ended up here.</b> My first idea was the textbook version: short the IPO into the unlock. When I
+  ran the event study on 96 unlocks with LSEG data, it didn't work. The decline happened earlier, about one to three months before the
+  date, and the last three weeks were flat. Then there was a clear bounce right at the unlock. So I flipped the trade. I'm being upfront that
+  I chose this rule after seeing the data, so the backtest is in-sample. The live record from December 4 is the real test. It does line up
+  with Goldman's finding that recent IPOs have recovered faster than usual after their lockups expire.</div>
+
+  <h3>Side question: index buying</h3>
+  <p>Nasdaq's 2026 fast-entry rule lets very large IPOs into the Nasdaq-100 within 15 trading days, at a weight capped by their float.
+  Those weights only get reset at the quarterly reviews, not on the unlock date. I keep index members (like Anthropic, whose first big
+  tranche unlocks December 15) as a separate control group and don't trade them.</p>
 </section>
 
 <section id="horizon">
   <h2><span class="n">02</span>Time horizon</h2>
-  <p class="sub">How long the edge should last, and how long each trade lives.</p>
-  <div class="grid2">
-    <div class="card"><div class="small">Thesis lifetime</div>
-      <div style="font-size:24px;font-weight:600">≈ 6–9 months</div>
-      <p class="small">While the record 2026 IPO class unlocks (through about mid-2027), and while lockup front-running stays
-      popular. If the relief trade itself becomes crowded, the pop should shrink, and wrong-if #1 catches that.</p></div>
-    <div class="card"><div class="small">Average trade lifetime</div>
-      <div style="font-size:24px;font-weight:600">4 trading days</div>
-      <p class="small">Buy at the close of day −2, sell at the close of day +2. Several events usually overlap; the calendar
-      currently has 3–6 unlocks a week.</p></div>
+  <div class="facts">
+    <div><div class="lbl">How long the thesis should work</div><div class="big">6–9 months</div>
+      <p class="cap">Roughly until the record 2026 IPO class has unlocked (around mid-2027). If enough people start trading the bounce,
+      it should shrink, and wrong-if #1 is there to catch that.</p></div>
+    <div><div class="lbl">Average trade lifetime</div><div class="big">4 trading days</div>
+      <p class="cap">Buy at the close of day −2, sell at the close of day +2. Right now there are about 3–6 unlocks a week, so positions overlap.</p></div>
   </div>
 </section>
 
 <section id="tracker">
   <h2><span class="n">03</span>Tracker</h2>
-  <p class="sub">Rebuilt every weekday evening by a GitHub Action. Excess return = stock − β × QQQ, with β estimated from each
-  stock's post-IPO returns before entry. Universe and history come from LSEG.</p>
+  <p>A GitHub Action rebuilds everything below every weekday evening. "Excess return" means the stock's return minus β × QQQ, where β is
+  estimated from that stock's own daily returns between its IPO and my entry.</p>
 
-  <div class="tiles">
-    <div class="tile"><div class="v" id="t-n">–</div><div class="l">Completed unlock events</div></div>
-    <div class="tile"><div class="v" id="t-avg">–</div><div class="l">Avg net return per trade</div></div>
-    <div class="tile"><div class="v" id="t-hit">–</div><div class="l">Share of trades positive (net)</div></div>
-    <div class="tile"><div class="v" id="t-post">–</div><div class="l">Net return since inception</div></div>
+  <div class="kpis">
+    <div class="kpi"><div class="v" id="t-n">–</div><div class="l">completed unlocks</div></div>
+    <div class="kpi"><div class="v" id="t-avg">–</div><div class="l">avg net return / trade</div></div>
+    <div class="kpi"><div class="v" id="t-hit">–</div><div class="l">trades positive (net)</div></div>
+    <div class="kpi"><div class="v" id="t-post">–</div><div class="l">live return since inception</div></div>
   </div>
 
-  <div class="card">
-    <b>A · Event study: cumulative excess return from 40 days before to 10 days after the unlock</b>
+  <div class="fig">
+    <div class="ttl"><span class="mono">A</span>Average excess return from 40 days before to 10 days after the unlock</div>
     <div class="chartbox"><canvas id="c-event"></canvas></div>
-    <div class="cap">Day 0 = first trading day on or after the lockup expiry. The red band (−40 to −16) is where the over-anticipation sag shows up.
-    The green band (−1 to +2) is the holding period. Lines split events by unlock size, defined as locked shares (shares outstanding − float) ÷ float,
-    above or below the median. <span id="cap-n"></span> Float is today's snapshot, so the size split is approximate for past events.</div>
+    <div class="cap">The coral band (day −40 to −16) is where the sag shows up; the navy band (day −1 to +2) is my holding period.
+    I also split events by unlock size, measured as locked shares (shares outstanding − float) ÷ float. <span id="cap-n"></span>
+    LSEG only gives today's float, so the size split is approximate for past events.</div>
   </div>
 
-  <div class="grid2" style="margin-top:16px">
-    <div class="card">
-      <b>B · Mechanism: bigger sag → bigger relief?</b>
+  <div class="two">
+    <div class="fig">
+      <div class="ttl"><span class="mono">B</span>Bigger sag, bigger bounce?</div>
       <div class="chartbox sm"><canvas id="c-sag"></canvas></div>
-      <div class="cap">Events grouped into thirds by their pre-unlock sag (day −60 to −16). Bars show the average relief pop (day −1 to +2).
-      If over-anticipation drives the pop, the left bar should be tallest.</div>
+      <div class="cap">Events split into thirds by how much they fell from day −60 to −16. Bars show the average bounce (day −1 to +2).
+      If over-preparing is what drives the bounce, the left bar should be the tallest.</div>
     </div>
-    <div class="card">
-      <b>C · Strategy equity curve (growth of $1, net)</b>
+    <div class="fig">
+      <div class="ttl"><span class="mono">C</span>Strategy equity, growth of $1 (net)</div>
       <div class="chartbox sm"><canvas id="c-eq"></canvas></div>
-      <div class="cap">Before the dashed line is an <b>in-sample</b> backtest; after it is the live paper record. Net of
+      <div class="cap">Left of the dashed line is the in-sample backtest; right of it is the live paper record. Net of
       <span id="p-cost">10</span> bps per side on both legs.</div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:16px"><b>Upcoming &amp; live unlocks</b>
-    <div class="scroll"><table id="tb-up"><thead><tr><th>Ticker</th><th>Status</th><th>Buy (close)</th><th>Unlock</th><th class="num">Lock÷float</th><th class="num">÷ADV</th><th class="num">BD</th></tr></thead><tbody></tbody></table></div>
-    <div class="cap">Buy = close of day −2. Lock÷float = locked shares ÷ float. ÷ADV = locked shares in days of average volume. BD = trading days to unlock.
-    * = date from the 180-day rule, not yet checked against the prospectus (staggered or early-release lockups are fixed in <code>data/overrides.csv</code>).</div>
+  <div class="fig">
+    <div class="ttl"><span class="mono">D</span>Upcoming and live unlocks</div>
+    <div class="scroll"><table id="tb-up"><thead><tr><th>Ticker</th><th>Status</th><th>Buy at close</th><th>Unlock</th><th class="num">Locked ÷ float</th><th class="num">÷ ADV</th><th class="num">Days</th></tr></thead><tbody></tbody></table></div>
+    <div class="cap">÷ ADV = locked shares measured in days of average volume. Days = trading days until the unlock. * = date estimated as IPO + 180 days;
+    I fix staggered or earnings-triggered lockups by hand in <span class="mono">data/overrides.csv</span>.</div>
   </div>
 
-  <div class="card" style="margin-top:16px"><b>Recent completed events</b>
-    <div class="scroll"><table id="tb-rec"><thead><tr><th>Ticker</th><th>Size</th><th>Day 0</th><th class="num">β</th><th class="num">Sag −60→−16</th><th class="num">Pop −1→+2</th><th class="num">Net</th></tr></thead><tbody></tbody></table></div>
+  <div class="fig">
+    <div class="ttl"><span class="mono">E</span>Recent completed events</div>
+    <div class="scroll"><table id="tb-rec"><thead><tr><th>Ticker</th><th>Size</th><th>Day 0</th><th class="num">β</th><th class="num">Sag −60→−16</th><th class="num">Bounce −1→+2</th><th class="num">Net</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
 
 <section id="wrongif">
   <h2><span class="n">04</span>Wrong-if conditions</h2>
-  <p class="sub">Each one is checked automatically every night: one tests the effect, one tests the mechanism behind it, and one is a risk control.</p>
-  <div class="card"><ul class="rules" id="rules"></ul>
-  <p class="small" style="margin-top:12px">Also watching: if most new deals switch to staggered, Cerebras-style releases (many small
-  tranches instead of one cliff), there is no single event left to trade. Research extension: test the same rule on earlier IPO cohorts
-  as an independent sample, and check that the pop survives controls for earnings dates and sector moves.</p></div>
+  <p>These are checked automatically every night. The first tests whether the effect is still there, the second tests whether my explanation
+  for it holds, and the third is a plain risk stop.</p>
+  <ol class="rules" id="rules"></ol>
+  <p class="cap" style="margin-top:14px">Two other things I'm watching. If most new deals move to staggered, Cerebras-style releases, there's no single
+  date left to trade. And before trusting this with real money, I'd want to rerun it on older IPO cohorts as an independent sample and control for
+  earnings dates that land near the unlock.</p>
 </section>
 
 <section id="alpha">
-  <h2><span class="n">05</span>Rough alpha &amp; cost note</h2>
-  <p class="sub">An order-of-magnitude estimate to check that costs don't swallow the edge.</p>
-  <div class="grid2">
-    <div class="card">
-      <table>
-        <thead><tr><th>Per trade (4 trading days)</th><th class="num">Tracker</th></tr></thead>
-        <tbody>
-          <tr><td>Gross β-hedged return (in-sample)</td><td class="num" id="a-gross">–</td></tr>
-          <tr><td>Trading costs, 10 bps × 2 sides × (1 + β)</td><td class="num" id="a-cost">–</td></tr>
-          <tr><td>Borrow</td><td class="num">0 (long the IPO)</td></tr>
-          <tr><td><b>Net per trade</b></td><td class="num" id="a-net"><b>–</b></td></tr>
-          <tr><td>Std. dev. of a single trade</td><td class="num" id="a-sd">–</td></tr>
-          <tr><td>Large unlocks only, net</td><td class="num" id="a-big">–</td></tr>
-          <tr><td><b>Haircut planning estimate</b> (half of in-sample)</td><td class="num" id="a-hc"><b>–</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="card small">
-      <p><b>How to read it.</b> The numbers are per $1 in the IPO (the QQQ hedge adds about β dollars of short exposure).
-      The in-sample edge is large, but it was found in the same data, the unlock dates are approximate, and a single trade's
-      standard deviation is roughly three times its mean. So I plan around <b>half</b> the backtest figure.</p>
-      <p><b>Not modeled:</b> slippage from trading thin names at the close (÷ADV in the table shows how thin), gaps on earnings that
-      coincide with unlocks, and the cost of the QQQ short (general collateral, so negligible). Dropping the short-the-IPO version
-      removed the biggest cost from the original idea, which was hard-to-borrow fees of 15–30% a year.</p>
-      <p>In-sample Sharpe (net, daily): <b id="a-sh">–</b> · annualized volatility while invested: <b id="a-vol">–</b></p>
+  <h2><span class="n">05</span>Rough alpha &amp; cost</h2>
+  <div class="two">
+    <table>
+      <thead><tr><th>Per trade, 4 days</th><th class="num">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Gross β-hedged return (in-sample)</td><td class="num" id="a-gross">–</td></tr>
+        <tr><td>Trading costs, 10 bps × 2 sides × (1 + β)</td><td class="num" id="a-cost">–</td></tr>
+        <tr><td>Borrow</td><td class="num">0</td></tr>
+        <tr><td><b>Net per trade</b></td><td class="num" id="a-net">–</td></tr>
+        <tr><td>Std. dev. of one trade</td><td class="num" id="a-sd">–</td></tr>
+        <tr><td>Large unlocks only, net</td><td class="num" id="a-big">–</td></tr>
+        <tr><td><b>What I actually plan on</b> (half)</td><td class="num" id="a-hc">–</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <p>Returns are per $1 in the IPO; the QQQ hedge adds about β dollars of short exposure on top. The backtest number looks great, but I
+      found the rule in the same data, most unlock dates are estimates, and one trade's standard deviation is about three times its mean.
+      So for planning I cut the expected edge in half.</p>
+      <p>What I haven't modeled: slippage from trading thin names at the close (÷ ADV in table D shows how thin some are), earnings gaps that
+      happen to land near an unlock, and the small cost of shorting QQQ. Flipping from short to long removed the biggest cost in my
+      original idea, which was paying 15–30% a year to borrow fresh IPOs.</p>
+      <p class="cap">In-sample Sharpe (net, daily): <b id="a-sh" class="mono">–</b> · annualized volatility while invested: <b id="a-vol" class="mono">–</b></p>
     </div>
   </div>
 </section>
 
 <section id="macro">
   <h2><span class="n">06</span>Macro environment</h2>
-  <div class="card">
-    <p><b>Why now.</b> 2026 is the biggest year for US IPO proceeds on record, led by SpaceX's $75B listing, so a large cohort
-    unlocks from late 2026 through mid-2027. That gives the trade its event supply. Heavy media coverage of lockup "cliffs" (SpaceX,
-    Cerebras, Anthropic) is what feeds the over-anticipation.</p>
-    <p><b>Fed rate path.</b> Rate cuts raise risk appetite and leave more buyers waiting to absorb unlocked stock, so the relief
-    pop should be larger. A higher-for-longer path keeps pressure on VC funds to sell, which makes the feared selling more real
-    and the pop smaller.</p>
-    <p><b>Tech selloff.</b> These are high-beta names (β often 1.5–2.5), and the QQQ hedge only covers market moves. In a broad
-    risk-off, holders may actually sell at the unlock, so the over-anticipation becomes accurate and the pop fades. The tracker's
-    rolling wrong-if #1 is built to catch that regime.</p>
-    <p><b>Calendar.</b> December unlocks can see insiders postpone sales into January for tax reasons. That favors the relief
-    trade in December and works against it in January.</p>
-  </div>
+  <p><b>Why now.</b> 2026 has been the biggest year ever for US IPO proceeds, starting with SpaceX's $75B listing. That cohort unlocks from
+  late 2026 into mid-2027, which gives me a steady stream of events. The media coverage of every big "lockup cliff" is also what I think
+  causes the over-preparing in the first place.</p>
+  <p><b>Fed rates.</b> If the Fed keeps cutting, risk appetite stays high and there are more buyers waiting to pick up unlocked stock, so the
+  bounce should be bigger. If rates stay high, VC funds are under more pressure to cash out, the selling becomes real, and the bounce gets smaller.</p>
+  <p><b>Tech selloff.</b> These stocks have high betas (often 1.5–2.5). The QQQ hedge covers the market move, but in a real risk-off holders
+  might actually dump at the unlock, which would make the fear justified. Wrong-if #1 is the rolling check for that.</p>
+  <p><b>Taxes and the calendar.</b> Insiders with December unlocks may wait until January to sell for tax reasons. That should help the trade
+  in December and hurt it in January.</p>
 </section>
 
 <section id="method">
-  <h2><span class="n">07</span>Method &amp; data</h2>
-  <div class="card small">
-    <p><b>Universe:</b> US IPOs since May 1, 2025 with market cap ≥ $500M, from an LSEG Workspace screen (<code>pull_lseg.py</code>).
-    Spin-offs, relistings, SPAC mergers, funds and ETFs are removed by hand in <code>data/overrides.csv</code>.
-    <b>Prices and volume:</b> LSEG daily closes seed the history, and a nightly GitHub Action appends new closes and rebuilds
-    <code>docs/data/tracker.json</code> (<code>update_prices.py</code>, <code>build_tracker.py</code>).
-    <b>Lockup dates:</b> IPO date + 180 days unless a prospectus date is entered (LSEG had no lockup field). This is the main known data weakness.</p>
-    <p><b>Sources:</b>
-      Field &amp; Hanka (2001), "The Expiration of IPO Share Lockups," <i>Journal of Finance</i> 56(2) (the classic decline at expiry);
-      Goldman Sachs IPO research as reported by <a href="https://finance.yahoo.com/news/spacex-and-openai-ipos-1-warning-to-not-overlook-115551526.html">Yahoo Finance</a>
-      (recent IPOs weak before lockup expiry, with stronger-than-usual recovery after);
-      <a href="https://indexes.nasdaqomx.com/docs/2026_May_NDX_Changes_FAQ.pdf">Nasdaq-100 2026 methodology FAQ</a> (fast entry; float-capped weights reset at quarterly reviews).
-      Course reference: <a href="https://peachyhabanero.com/designing-a-thesis.html">Designing a Thesis</a>.</p>
-  </div>
+  <h2><span class="n">07</span>Data &amp; method</h2>
+  <p><b>Universe.</b> US IPOs since May 1, 2025 with market cap ≥ $500M, screened in LSEG Workspace (<span class="mono">pull_lseg.py</span>).
+  I removed spin-offs, relistings, SPAC mergers, funds and ETFs by hand in <span class="mono">data/overrides.csv</span>.</p>
+  <p><b>Prices and volume.</b> LSEG daily closes for the history; a nightly GitHub Action adds each new day's closes
+  (<span class="mono">update_prices.py</span>) and rebuilds the tracker (<span class="mono">build_tracker.py</span>).</p>
+  <p><b>Lockup dates.</b> LSEG doesn't have a lockup-expiry field, so I use IPO date + 180 days unless I've entered the real date from the
+  prospectus. This is the weakest part of the data, and fixing it is my next step.</p>
+  <p class="cap"><b>Sources.</b> Field &amp; Hanka (2001), "The Expiration of IPO Share Lockups," <i>Journal of Finance</i> 56(2).
+  Goldman Sachs IPO research as reported by <a href="https://finance.yahoo.com/news/spacex-and-openai-ipos-1-warning-to-not-overlook-115551526.html">Yahoo Finance</a>.
+  <a href="https://indexes.nasdaqomx.com/docs/2026_May_NDX_Changes_FAQ.pdf">Nasdaq-100 2026 methodology FAQ</a>.
+  Course page: <a href="https://peachyhabanero.com/designing-a-thesis.html">Designing a Thesis</a>.</p>
 </section>
 
-<footer>Class project for an algorithmic trading course. Paper trading only, not investment advice.</footer>
-</div>
+<footer>Paper trading for a class project. Not investment advice.</footer>
+</main>
 
 <script>
 const pct=(v,d=1)=>v==null?'–':(v*100).toFixed(d)+'%';
 const sgn=(v,d=1)=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(d)+'%';
-const C={main:'#2f6f5e',big:'#2f6f5e',small:'#9cc3b6',sag:'#b4462b',control:'#4a6a8a',grid:'#ece8df',muted:'#62666e',gross:'#9aa0a8'};
-Chart.defaults.font.family='-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif';
+const pn=(v,d=1)=>v==null?'–':`<span class="${v>0?'pos':v<0?'neg':''}">${sgn(v,d)}</span>`;
+const C={navy:'#1f3a5f',navy2:'#5b7aa3',navy3:'#b9c7da',coral:'#d1495b',gold:'#c08a2e',grid:'#eef0f2',muted:'#7a828c'};
+Chart.defaults.font.family='"IBM Plex Sans",system-ui,sans-serif';
+Chart.defaults.font.size=11.5;
 Chart.defaults.color=C.muted;
 
 const marks={id:'marks',beforeDatasetsDraw(ch,_,o){const{ctx,chartArea:a,scales:{x}}=ch;ctx.save();
   (o.bands||[]).forEach(b=>{const x1=x.getPixelForValue(b[0]),x2=x.getPixelForValue(b[1]);
     ctx.fillStyle=b[2];ctx.fillRect(x1,a.top,x2-x1,a.bottom-a.top);});
   (o.lines||[]).forEach(l=>{const px=x.getPixelForValue(l.x);if(px==null||isNaN(px))return;
-    ctx.strokeStyle='#62666e';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom);ctx.stroke();
-    ctx.setLineDash([]);ctx.fillStyle='#62666e';ctx.font='11px sans-serif';ctx.fillText(l.label,px+5,a.top+12);});
+    ctx.strokeStyle='#16202c';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom);ctx.stroke();
+    ctx.setLineDash([]);ctx.fillStyle='#16202c';ctx.font='500 11px "IBM Plex Mono",monospace';ctx.fillText(l.label,px+5,a.top+11);});
   ctx.restore();}};
 
 fetch('data/tracker.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(e=>{
   console.error(e);
-  document.querySelectorAll('.chartbox').forEach(b=>b.innerHTML='<div class="empty">Tracker data not built yet. Run build_tracker.py.</div>');});
+  document.querySelectorAll('.chartbox').forEach(b=>b.innerHTML='<div class="empty">Tracker data not built yet.</div>');});
 
 function render(j){
   document.getElementById('m-last').textContent=j.last_price_date;
   document.getElementById('m-gen').textContent=j.generated;
   document.getElementById('m-inc').textContent=j.inception;
   document.getElementById('p-cost').textContent=j.params.cost_bps;
+  const openN=(j.upcoming||[]).filter(u=>u.group==='trade'&&u.position==='open').length;
+  document.getElementById('s-open').textContent=openN;
 
   const cls=s=>s==='holding'?'holding':s==='BROKEN'?'BROKEN':'na';
+  const short={1:'Bounce still there',2:'Sag predicts bounce',3:'Risk stop'};
   document.getElementById('pills').innerHTML=j.wrong_if.map(w=>
-    `<span class="pill">Wrong-if ${w.id} (${w.kind}): <b class="${cls(w.status)}">${w.status}</b></span>`).join('');
-  const val=w=>w.id===1?(w.value==null?'Not enough events yet':`Current: ${sgn(w.value,2)} over ${w.extra} unlocks`):
-    w.id===2?(w.value==null?'Not enough events yet':`Current rank correlation: ${w.value.toFixed(2)} (n=${w.extra})`):
-    (w.value==null?'Live record not started':`Max drawdown since inception ${sgn(w.value)} · days below cash: ${w.extra}`);
+    `<div class="row"><span><span class="dot ${cls(w.status)}"></span>${short[w.id]}</span><b class="${cls(w.status)}">${w.status==='n/a'?'pending':w.status}</b></div>`).join('');
+  const val=w=>w.id===1?(w.value==null?'not enough events yet':`now ${sgn(w.value,2)} over the last ${w.extra} unlocks`):
+    w.id===2?(w.value==null?'not enough events yet':`rank correlation now ${w.value.toFixed(2)} (n=${w.extra})`):
+    (w.value==null?'live record starts after the first full day':`max drawdown since inception ${sgn(w.value)}, ${w.extra} days below cash`);
+  const plain={1:"The bounce goes away: the average β-adjusted return from day −1 to +2 over the last 20 unlocks is zero or negative.",
+               2:"My explanation breaks: stocks that sagged more before the unlock (day −60 to −16) no longer bounce more (rank correlation ≥ 0).",
+               3:"Risk stop: the live equity curve trails cash for 20 trading days in a row, or drops 10% from its post-inception high."};
   document.getElementById('rules').innerHTML=j.wrong_if.map(w=>
-    `<li><div class="st ${cls(w.status)}">${w.status.toUpperCase()}<div class="small" style="font-weight:400">${w.kind}</div></div><div><b>${w.rule}</b><div class="small">Wrong if ${w.threshold} · ${val(w)}</div></div></li>`).join('');
+    `<li><div class="st ${cls(w.status)}">${(w.status==='n/a'?'PENDING':w.status.toUpperCase())}<small>${w.kind}</small></div><div>${plain[w.id]}<div class="lbl-s">${val(w)}</div></div></li>`).join('');
 
   const s=j.stats||{};
   document.getElementById('t-n').textContent=s.n_closed_trades??0;
   document.getElementById('t-avg').textContent=sgn(s.avg_trade_net,2);
   document.getElementById('t-hit').textContent=pct(s.hit_rate_net,0);
-  document.getElementById('t-post').textContent=sgn(s.post_return_net,2);
-  document.getElementById('a-gross').textContent=sgn(s.avg_trade_gross,2);
-  document.getElementById('a-cost').textContent=(s.avg_trade_gross!=null&&s.avg_trade_net!=null)?sgn(s.avg_trade_net-s.avg_trade_gross,2):'–';
-  document.getElementById('a-net').innerHTML='<b>'+sgn(s.avg_trade_net,2)+'</b>';
+  document.getElementById('t-post').textContent=s.post_return_net==null?'starts Mon':sgn(s.post_return_net,2);
+  document.getElementById('a-gross').innerHTML=pn(s.avg_trade_gross,2);
+  document.getElementById('a-cost').innerHTML=(s.avg_trade_gross!=null&&s.avg_trade_net!=null)?pn(s.avg_trade_net-s.avg_trade_gross,2):'–';
+  document.getElementById('a-net').innerHTML='<b>'+pn(s.avg_trade_net,2)+'</b>';
   document.getElementById('a-sd').textContent=pct(s.trade_std);
-  document.getElementById('a-big').textContent=s.big_avg_net==null?'–':`${sgn(s.big_avg_net,2)} (n=${s.big_n})`;
-  document.getElementById('a-hc').innerHTML='<b>'+(s.avg_trade_net==null?'–':sgn(s.avg_trade_net/2,1))+'</b>';
+  document.getElementById('a-big').innerHTML=s.big_avg_net==null?'–':`${pn(s.big_avg_net,2)} <span class="lbl-s">n=${s.big_n}</span>`;
+  document.getElementById('a-hc').innerHTML='<b>'+(s.avg_trade_net==null?'–':pn(s.avg_trade_net/2,1))+'</b>';
   document.getElementById('a-sh').textContent=s.sharpe_net_pre==null?'–':s.sharpe_net_pre.toFixed(2);
   document.getElementById('a-vol').textContent=pct(s.ann_vol_net,0);
-  document.getElementById('cap-n').textContent=`Events: ${j.counts.events_trade} (${j.size.n_big} large, ${j.size.n_small} small; median locked÷float ${j.size.median_lock_float==null?'–':j.size.median_lock_float.toFixed(2)}).`;
+  document.getElementById('cap-n').textContent=`${j.counts.events_trade} events: ${j.size.n_big} large, ${j.size.n_small} small (median locked ÷ float ${j.size.median_lock_float==null?'–':j.size.median_lock_float.toFixed(2)}).`;
 
-  // A: event study
+  // A
   const ks=[...Array(51)].map((_,i)=>i-40);
   const ser=g=>ks.map(k=>{const v=(j.avg_path[g]||{})[String(k)];return v==null?null:v*100;});
-  const dsA=[
-    {label:'All events',data:ser('trade'),borderColor:C.main,backgroundColor:C.main,borderWidth:3,pointRadius:0,tension:.2},
-    {label:'Large unlocks',data:ser('big'),borderColor:C.big,backgroundColor:C.big,borderWidth:1.5,borderDash:[6,3],pointRadius:0,tension:.2},
-    {label:'Small unlocks',data:ser('small'),borderColor:C.small,backgroundColor:C.small,borderWidth:1.5,pointRadius:0,tension:.2}];
-  if((j.counts.events_control||0)>=3) dsA.push({label:'Index control',data:ser('control'),borderColor:C.control,borderDash:[3,3],borderWidth:1.5,pointRadius:0});
-  new Chart(document.getElementById('c-event'),{type:'line',data:{labels:ks,datasets:dsA},
+  const ds=[
+    {label:'All events',data:ser('trade'),borderColor:C.navy,borderWidth:2.6,pointRadius:0,tension:.2},
+    {label:'Large unlocks',data:ser('big'),borderColor:C.navy2,borderWidth:1.4,borderDash:[5,3],pointRadius:0,tension:.2},
+    {label:'Small unlocks',data:ser('small'),borderColor:C.navy3,borderWidth:1.4,pointRadius:0,tension:.2}];
+  if((j.counts.events_control||0)>=3) ds.push({label:'Index control',data:ser('control'),borderColor:C.gold,borderDash:[2,3],borderWidth:1.4,pointRadius:0});
+  new Chart(document.getElementById('c-event'),{type:'line',data:{labels:ks,datasets:ds},
     options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{position:'bottom',labels:{boxWidth:14}},
-        tooltip:{callbacks:{title:t=>'Day '+t[0].label,label:c=>`${c.dataset.label}: ${c.parsed.y==null?'–':c.parsed.y.toFixed(2)+'%'}`}},
-        marks:{bands:[[0,24,'rgba(180,70,43,0.06)'],[38,42,'rgba(47,111,94,0.12)']],lines:[{x:40,label:'unlock (day 0)'}]}},
-      scales:{x:{grid:{display:false},ticks:{autoSkip:false,callback:(v,i)=>ks[i]%5===0?ks[i]:''},title:{display:true,text:'Trading days relative to unlock'}},
-        y:{grid:{color:C.grid},ticks:{callback:v=>v+'%'},title:{display:true,text:'Cum. excess return vs β·QQQ'}}}},
+      plugins:{legend:{position:'top',align:'end',labels:{boxWidth:18,boxHeight:2}},
+        tooltip:{callbacks:{title:t=>'Day '+t[0].label,label:c=>` ${c.dataset.label}: ${c.parsed.y==null?'–':c.parsed.y.toFixed(2)+'%'}`}},
+        marks:{bands:[[0,24,'rgba(209,73,91,0.07)'],[39,41,'rgba(31,58,95,0.10)']],lines:[{x:40,label:'unlock'}]}},
+      scales:{x:{grid:{display:false},border:{color:'#16202c'},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>ks[i]%5===0?ks[i]:''}},
+        y:{grid:{color:C.grid},border:{display:false},ticks:{callback:v=>v+'%'}}}},
     plugins:[marks]});
 
-  // B: sag terciles
+  // B
   const sb=j.sag_bins||[];
   new Chart(document.getElementById('c-sag'),{type:'bar',
-    data:{labels:sb.map(b=>[b.label,`avg sag ${sgn(b.sag,0)}`]),datasets:[{label:'Avg pop (−1→+2)',data:sb.map(b=>b.pop_mean*100),
-      backgroundColor:[C.main,'#6fa595',C.small],borderRadius:4}]},
-    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`Avg pop ${c.parsed.y.toFixed(2)}% · median ${sgn(sb[c.dataIndex].pop_median,2)} · n=${sb[c.dataIndex].n}`}}},
-      scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:C.grid},ticks:{callback:v=>v+'%'}}}}});
+    data:{labels:sb.map(b=>[b.label.replace('Smallest sag / rise','Smallest sag'),`sag ${sgn(b.sag,0)}`]),
+      datasets:[{data:sb.map(b=>b.pop_mean*100),backgroundColor:[C.coral,C.navy2,C.navy3],borderRadius:0,barPercentage:.6}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` avg bounce ${c.parsed.y.toFixed(2)}% · median ${sgn(sb[c.dataIndex].pop_median,2)} · n=${sb[c.dataIndex].n}`}}},
+      scales:{x:{grid:{display:false},border:{color:'#16202c'}},y:{beginAtZero:true,grid:{color:C.grid},border:{display:false},ticks:{callback:v=>v+'%'}}}}});
 
-  // C: equity
+  // C
   const eq=j.equity||[]; const labels=eq.map(e=>e.d); const inc=labels.findIndex(d=>d>=j.inception);
   new Chart(document.getElementById('c-eq'),{type:'line',
-    data:{labels,datasets:[{label:'Net',data:eq.map(e=>e.net),borderColor:C.main,borderWidth:2,pointRadius:0},
-      {label:'Gross',data:eq.map(e=>e.gross),borderColor:C.gross,borderWidth:1,pointRadius:0}]},
+    data:{labels,datasets:[{label:'Net',data:eq.map(e=>e.net),borderColor:C.navy,borderWidth:1.8,pointRadius:0},
+      {label:'Gross',data:eq.map(e=>e.gross),borderColor:C.navy3,borderWidth:1,pointRadius:0}]},
     options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{position:'bottom',labels:{boxWidth:14}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(3)}`,afterBody:t=>'Live events: '+eq[t[0].dataIndex].n}},
-        marks:{lines:inc>=0?[{x:inc,label:'inception'}]:[]}},
-      scales:{x:{grid:{display:false},ticks:{maxTicksLimit:6}},y:{grid:{color:C.grid}}}},
+      plugins:{legend:{position:'top',align:'end',labels:{boxWidth:18,boxHeight:2}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(3)}`,afterBody:t=>'positions: '+eq[t[0].dataIndex].n}},
+        marks:{lines:inc>=0?[{x:inc,label:'live'}]:[]}},
+      scales:{x:{grid:{display:false},border:{color:'#16202c'},ticks:{maxTicksLimit:5,maxRotation:0,callback:(v,i)=>labels[i]?labels[i].slice(0,7):''}},
+        y:{grid:{color:C.grid},border:{display:false}}}},
     plugins:[marks]});
 
   // tables
-  const tag=(t,c)=>`<span class="tag ${c||t}">${t}</span>`;
-  const st=u=>u.group==='control'?tag('index control','control'):u.position==='open'?tag('holding','open'):u.position==='enter today'?tag('buy today','today'):tag('upcoming','trade');
+  const st=u=>u.group==='control'?'<span class="st-ctrl">index control</span>':u.position==='open'?'<span class="st-open">● holding</span>':
+    u.position==='enter today'?'<span class="st-today">buy today</span>':'<span class="st-up">upcoming</span>';
   document.querySelector('#tb-up tbody').innerHTML=(j.upcoming||[]).map(u=>
-    `<tr><td title="${u.name||''}"><b>${u.ticker||u.ric}</b></td><td>${st(u)}</td><td>${u.entry_date||'–'}</td><td>${u.unlock_date}${u.lockup_source.startsWith('180')?'*':''}</td><td class="num">${u.lock_float==null?'–':u.lock_float.toFixed(2)}</td><td class="num">${u.lock_adv_days==null?'–':Math.round(u.lock_adv_days)+'d'}</td><td class="num">${u.bdays_to_unlock}</td></tr>`).join('')
-    ||'<tr><td colspan="7" class="empty">No upcoming unlocks in the universe.</td></tr>';
+    `<tr><td title="${u.name||''}"><b>${u.ticker||u.ric}</b></td><td>${st(u)}</td><td class="mono" style="font-size:12.5px">${u.entry_date||'–'}</td><td class="mono" style="font-size:12.5px">${u.unlock_date}${u.lockup_source.startsWith('180')?'*':''}</td><td class="num">${u.lock_float==null?'–':u.lock_float.toFixed(2)}</td><td class="num">${u.lock_adv_days==null?'–':Math.round(u.lock_adv_days)+'d'}</td><td class="num">${u.bdays_to_unlock}</td></tr>`).join('')
+    ||'<tr><td colspan="7" class="empty">No upcoming unlocks.</td></tr>';
   document.querySelector('#tb-rec tbody').innerHTML=(j.recent||[]).filter(e=>e.status==='closed').map(e=>
-    `<tr><td title="${e.name||''}"><b>${e.ticker||e.ric}</b></td><td>${e.group==='control'?tag('control'):tag(e.size||'–','trade')}</td><td>${e.day0}</td><td class="num">${e.beta}</td><td class="num">${sgn(e.sag)}</td><td class="num">${sgn(e.pop)}</td><td class="num">${sgn(e.trade_net)}</td></tr>`).join('')
+    `<tr><td title="${e.name||''}"><b>${e.ticker||e.ric}</b></td><td class="lbl-s">${e.group==='control'?'control':(e.size||'–')}</td><td class="mono" style="font-size:12.5px">${e.day0}</td><td class="num">${e.beta}</td><td class="num">${pn(e.sag)}</td><td class="num">${pn(e.pop)}</td><td class="num">${pn(e.trade_net)}</td></tr>`).join('')
     ||'<tr><td colspan="7" class="empty">No completed events yet.</td></tr>';
 }
+
+// sidebar: highlight the section in view
+const links=[...document.querySelectorAll('#toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function spy(){let i=0;secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<160)i=k;});
+  links.forEach((a,k)=>a.classList.toggle('active',k===i));}
+document.addEventListener('scroll',spy,{passive:true});spy();
 </script>
 </body>
 </html>
