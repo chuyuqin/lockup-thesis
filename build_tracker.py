@@ -7,14 +7,16 @@ Strategy rule (trade group = IPOs NOT in Nasdaq-100 / S&P 500):
   * day 0 = first trading day on/after the lockup expiry
   * BUY at the close of day -2, SELL at the close of day +2  -> earns days -1..+2
   * hedge: short beta x QQQ (beta from post-IPO daily returns before entry)
-  * costs: COST_BPS per side on each leg; no IPO borrow needed (long the IPO)
-Control group = IPOs already in the Nasdaq-100 / S&P 500 (index buyers absorb unlock supply).
+  * costs: COST_BPS per side on each leg; no IPO borrow needed (long the IPO); QQQ borrow is an assumed allowance
+Comparison group = current Nasdaq-100 / S&P 500 members; no causal index-flow inference.
 """
 import os
 import json
 import datetime as dt
 import numpy as np
 import pandas as pd
+import exchange_calendars as xcals
+from research_math import fixed_share_trade, simulate_portfolio, calendar_sharpe, drawdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -28,7 +30,7 @@ SIDE = 1                         # +1 = long the IPO, short beta x QQQ
 WIN = list(range(-40, 11))       # event-time window shown in the chart
 SAG = (-60, -16)                 # pre-unlock "over-anticipation" window
 LOCKUP_DAYS = 180
-BORROW_ANNUAL = 0.0              # long the IPO: no borrow (QQQ short is general collateral)
+BORROW_ANNUAL = 0.003              # QQQ borrow assumption; annual fee on hedge dollars
 COST_BPS = 10                    # per side, per leg
 BETA_DEFAULT, BETA_MIN, BETA_MAX = 1.5, 0.5, 2.5
 
@@ -54,10 +56,14 @@ px = px[~px.index.duplicated(keep="last")]
 rets = px.pct_change(fill_method=None)
 vol_path = os.path.join(DATA, "volume.csv")
 vol = pd.read_csv(vol_path, index_col=0, parse_dates=True).sort_index() if os.path.exists(vol_path) else None
+calendar = xcals.get_calendar("XNYS", start=px.index.min(), end=px.index.max() + pd.Timedelta(days=550))
+sessions = calendar.sessions.tz_localize(None)
+px = px.reindex(sessions[(sessions >= px.index.min()) & (sessions <= px.index.max())])
+rets = px.pct_change(fill_method=None)
 days = px.index
 last_day = days[-1]
-# projected future business days so unlocks after the last price can still be placed in event time
-days_all = days.append(pd.bdate_range(last_day + pd.offsets.BDay(1), periods=260))
+# Exchange sessions include holidays and future entry/exit offsets.
+days_all = sessions[sessions >= days[0]]
 q = rets[HEDGE]
 
 
@@ -72,8 +78,7 @@ def clean(x):
 
 
 # ---------------- per-event work ----------------
-events, upcoming = [], []
-daily_rows = []   # (date, event_id, gross_ret, cost)
+events, upcoming, portfolio_trades = [], [], []
 
 for _, r in ipos.iterrows():
     ric = r["ric"]
@@ -87,7 +92,7 @@ for _, r in ipos.iterrows():
     group = "control" if in_index else "trade"
     base = dict(ric=ric, ticker=r.get("ticker"), name=r.get("name"), group=group,
                 ipo_date=iso(ipo_d), unlock_date=iso(lk),
-                lockup_source="LSEG/prospectus" if lk_given else "180-day rule (verify)",
+                lockup_source="manual override" if lk_given else "180-day rule (verify)",
                 lock_float=clean(lock_float))
 
     i0 = days_all.searchsorted(lk)
@@ -96,7 +101,7 @@ for _, r in ipos.iterrows():
     adv_ratio = np.nan
     if vol is not None and ric in vol.columns and pd.notna(locked):
         vref = min(i0 + ENTRY, len(days) - 1)
-        adv = vol[ric].reindex(days).iloc[max(0, vref - 20):vref + 1].mean()
+        adv = vol[ric].reindex(days).iloc[max(0, vref - 19):vref + 1].mean()
         adv_ratio = locked / adv if adv and adv > 0 else np.nan
     base["lock_adv_days"] = clean(adv_ratio)
     if lk > last_day:
@@ -127,7 +132,7 @@ for _, r in ipos.iterrows():
     cum = 0.0
     for k in WIN:
         j = i0 + k
-        if j >= len(days):
+        if j < 0 or j >= len(days):
             break
         v = ex.iloc[j]
         if pd.isna(v):
@@ -138,35 +143,28 @@ for _, r in ipos.iterrows():
     def win_sum(a, b):
         if i0 + a < 0 or i0 + b >= len(days):
             return np.nan
-        return float(np.nansum(ex.iloc[i0 + a:i0 + b + 1].values))
+        window = ex.iloc[i0 + a:i0 + b + 1]
+        return float(window.sum()) if window.notna().all() else np.nan
     sag, pop = win_sum(*SAG), win_sum(-1, 2)
 
-    # trade P&L
+    # Fixed shares on both legs; entry and exit costs scale with traded dollars.
     eid = f"{ric}|{iso(lk)}"
-    active = [i0 + k for k in range(ENTRY + 1, EXIT + 1) if i0 + k < len(days)]
-    side_cost = COST_BPS / 1e4 * (1 + beta)
-    gross = 0.0
-    for n, j in enumerate(active):
-        g = SIDE * ex.iloc[j]
-        if pd.isna(g):
-            g = 0.0
-        c = BORROW_ANNUAL / 252
-        if n == 0:
-            c += side_cost
-        if n == len(active) - 1 and i0 + EXIT < len(days):
-            c += side_cost
-        gross += g
-        if group == "trade":
-            daily_rows.append((days[j], eid, g, c))
+    entry_idx, exit_idx = i0 + ENTRY, min(i0 + EXIT, len(days) - 1)
     completed = i0 + EXIT < len(days)
-    n_days = len(active)
-    net = gross - BORROW_ANNUAL / 252 * n_days - side_cost * (2 if completed else 1)
+    result = fixed_share_trade(px[ric], px[HEDGE], entry_idx, exit_idx, beta,
+                               COST_BPS / 1e4, BORROW_ANNUAL, completed)
+    if result is None:
+        continue  # Missing prices are not zero returns.
+    gross, net = result
+    portfolio_trades.append(dict(eid=eid, ric=ric, entry=days[entry_idx],
+                                 exit=days_all[i0 + EXIT], beta=beta,
+                                 group=group, confirmed=bool(lk_given)))
     events.append({**base, "day0": iso(days_all[i0]), "beta": round(beta, 2),
                    "path": {str(k): clean(v) for k, v in path.items()},
                    "car_to_day0": clean(path.get(0, np.nan)), "sag": clean(sag), "pop": clean(pop),
                    "trade_gross": clean(gross), "trade_net": clean(net),
                    "status": "closed" if completed else "open",
-                   "post_inception": bool(days_all[i0 + ENTRY] >= INCEPTION)})
+                   "post_inception": bool(lk_given and days_all[i0 + ENTRY] >= INCEPTION)})
 
 ev = pd.DataFrame(events)
 
@@ -179,7 +177,7 @@ def avg_path(group):
     rows = pd.DataFrame([e for e in g["path"]]) if len(g) else pd.DataFrame()
     if rows.empty:
         return {}, 0
-    rows = rows.astype(float)
+    rows = rows.astype(float).reindex(columns=[str(k) for k in WIN]).dropna()
     return {k: clean(rows[k].mean()) for k in rows.columns}, int(rows["0"].notna().sum()) if "0" in rows else 0
 
 
@@ -196,7 +194,7 @@ if not ev.empty and ev["lock_float"].notna().sum() >= 4:
     ev.loc[ev.lock_float.isna() | (ev.group != "trade"), "size"] = None
     def avg_of(mask):
         g = ev[mask]
-        rows = pd.DataFrame(list(g["path"])).astype(float) if len(g) else pd.DataFrame()
+        rows = pd.DataFrame(list(g["path"])).astype(float).reindex(columns=[str(k) for k in WIN]).dropna() if len(g) else pd.DataFrame()
         if rows.empty:
             return {}, 0
         return {k: clean(rows[k].mean()) for k in rows.columns}, int(rows["0"].notna().sum()) if "0" in rows else 0
@@ -204,39 +202,26 @@ if not ev.empty and ev["lock_float"].notna().sum() >= 4:
     avg_small, n_small = avg_of(ev["size"] == "small")
 
 # ---------------- strategy equity curve ----------------
-eq = []
+# Ten independent sleeves: each entry uses 10% of then-current NAV; hold shares fixed.
+research = [t for t in portfolio_trades if t["group"] == "trade"]
+port = simulate_portfolio(px, research, HEDGE, COST_BPS / 1e4, BORROW_ANNUAL)
+# Forward paper trading requires an explicitly supplied date and a post-freeze entry.
+forward = [t for t in research if t["confirmed"] and t["entry"] >= INCEPTION]
+post = simulate_portfolio(px.loc[px.index >= INCEPTION], forward, HEDGE,
+                          COST_BPS / 1e4, BORROW_ANNUAL)
+eq = [{"d": iso(d), "gross": clean(r.gross), "net": clean(r.net), "n": int(r.n)}
+      for d, r in port.iterrows()]
+pre = port[port.index <= INCEPTION]
+pre_r = pre.net.pct_change().fillna(0)
+stats = {"sharpe_net_pre": calendar_sharpe(pre_r),
+         "sharpe_net_post": calendar_sharpe(post.net.pct_change().fillna(0)),
+         "ann_vol_net": clean(pre_r.std() * np.sqrt(252)),
+         "post_return_net": clean(post.net.iloc[-1] - 1) if len(forward) and len(post) else None,
+         "post_days_below_cash": 0}
 dd_post = None
-stats = {}
-if daily_rows:
-    dr = pd.DataFrame(daily_rows, columns=["date", "eid", "g", "c"])
-    port = dr.groupby("date").agg(g=("g", "mean"), c=("c", "mean"), n=("eid", "nunique"))
-    port = port.reindex(days[(days >= port.index.min())], fill_value=0.0)
-    port["net"] = port["g"] - port["c"]
-    port["eq_gross"] = (1 + port["g"]).cumprod()
-    port["eq_net"] = (1 + port["net"]).cumprod()
-    for d, row in port.iterrows():
-        eq.append({"d": iso(d), "gross": clean(row.eq_gross), "net": clean(row.eq_net), "n": int(row.n)})
-
-    def sharpe(x):
-        x = x[x != 0]
-        return clean(x.mean() / x.std() * np.sqrt(252)) if len(x) > 20 and x.std() > 0 else None
-
-    pre = port[port.index <= INCEPTION]
-    post = port[port.index > INCEPTION]   # live record starts after the inception-day close
-    stats["sharpe_net_pre"] = sharpe(pre["net"])
-    stats["sharpe_net_post"] = sharpe(post["net"])
-    stats["ann_vol_net"] = clean(port.loc[port.n > 0, "net"].std() * np.sqrt(252)) if (port.n > 0).sum() > 5 else None
-    if len(post):
-        e = (1 + post["net"]).cumprod()
-        dd_post = clean((e / e.cummax() - 1).min())
-        below = (e < 1).astype(int)
-        streak = int(below[::-1].cumprod().sum())
-        stats["post_return_net"] = clean(e.iloc[-1] - 1)
-        stats["post_days_below_cash"] = streak
-    else:
-        stats["post_return_net"] = None
-        stats["post_days_below_cash"] = 0
-
+if forward and len(post):
+    dd_post = clean(drawdown(post.net))
+    stats["post_days_below_cash"] = int((post.net < 1).astype(int).iloc[::-1].cumprod().sum())
 closed = ev[(ev.status == "closed") & (ev.group == "trade")] if not ev.empty else pd.DataFrame()
 if len(closed):
     stats.update(
@@ -244,7 +229,7 @@ if len(closed):
         avg_trade_gross=clean(closed.trade_gross.mean()),
         avg_trade_net=clean(closed.trade_net.mean()),
         hit_rate_net=clean((closed.trade_net > 0).mean()),
-        trade_std=clean(closed.trade_gross.std()),
+        trade_std=clean(closed.trade_net.std()),
     )
 
 # large-unlock-only version of the trade (the size-conditioned rule)
@@ -257,12 +242,14 @@ if len(closed) and "size" in closed.columns:
 # ---------------- wrong-if checks ----------------
 w1_val = w1_n = None
 if len(closed):
-    last20 = closed.sort_values("day0").tail(20)
-    w1_val, w1_n = clean(last20["pop"].mean()), int(last20["pop"].notna().sum())
+    last20 = closed[closed.post_inception].sort_values("day0").tail(20)
+    w1_n = int(last20["pop"].notna().sum())
+    w1_val = clean(last20["pop"].mean()) if w1_n >= 20 else None
 w2_val = w2_n = None
 if len(closed) and closed[["sag", "pop"]].dropna().shape[0] >= 10:
-    sp = closed[["sag", "pop"]].dropna()
-    w2_val, w2_n = clean(sp["sag"].corr(sp["pop"], method="spearman")), int(len(sp))
+    sp = closed[closed.post_inception][["sag", "pop"]].dropna()
+    w2_n = int(len(sp))
+    w2_val = clean(sp["sag"].rank().corr(sp["pop"].rank())) if w2_n >= 20 else None
 w3_dd = dd_post
 w3_streak = stats.get("post_days_below_cash", 0)
 wrong_if = [
@@ -303,12 +290,13 @@ out = {
     "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     "last_price_date": iso(last_day),
     "inception": iso(INCEPTION),
-    "params": {"entry": ENTRY, "exit": EXIT, "borrow": BORROW_ANNUAL, "cost_bps": COST_BPS, "hedge": HEDGE, "side": SIDE},
-    "counts": {"universe": int(len(ipos)), "events_trade": n_trade, "events_control": n_ctrl,
-               "upcoming": len(upcoming)},
+    "params": {"portfolio_slots": 10, "stock_nav_per_entry": 0.1, "cash_rate": 0.0, "financing_rate": 0.0, "entry": ENTRY, "exit": EXIT, "borrow": BORROW_ANNUAL, "cost_bps": COST_BPS, "hedge": HEDGE, "side": SIDE},
+    "counts": {"universe": int(len(ipos)), "events_trade": int(len(closed)), "events_control": n_ctrl, "event_chart_sample": n_trade,
+               "upcoming": len(upcoming), "estimated_closed": int((closed.lockup_source == "180-day rule (verify)").sum())},
     "avg_path": {"trade": avg_trade, "control": avg_ctrl, "big": avg_big, "small": avg_small},
     "size": {"median_lock_float": clean(size_med) if size_med is not None else None, "n_big": n_big, "n_small": n_small},
     "equity": eq,
+    "paper_equity": [{"d": iso(d), "net": clean(r.net), "n": int(r.n)} for d, r in post.iterrows()],
     "stats": stats,
     "wrong_if": wrong_if,
     "sag_bins": sag_bins,
@@ -317,6 +305,6 @@ out = {
     "upcoming": upcoming,
 }
 with open(os.path.join(OUT, "tracker.json"), "w") as f:
-    json.dump(out, f, indent=1, default=str)
+    json.dump(out, f, indent=1, default=str, allow_nan=False)
 print(f"tracker.json written: {n_trade} trade events, {n_ctrl} control, {len(upcoming)} upcoming, "
       f"last price {iso(last_day)}")

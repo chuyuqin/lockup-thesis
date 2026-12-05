@@ -5,6 +5,10 @@ on:
     - cron: "37 22 * * 1-5"   # 5:37pm ET (EST) on weekdays, after the close
   workflow_dispatch:
 
+concurrency:
+  group: nightly-tracker
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -19,12 +23,14 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Refresh prices
         run: python update_prices.py
+      - name: Check accounting
+        run: python -m unittest discover -s tests -v
       - name: Rebuild tracker
         run: python build_tracker.py
       - name: Commit
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add data/prices.csv docs/data/tracker.json
+          git add data/prices.csv data/volume.csv docs/data/tracker.json
           git diff --cached --quiet || git commit -m "nightly tracker $(date -u +%F)"
           git push
