@@ -1,0 +1,28 @@
+ric,lockup_date,in_index,exclude,note
+RAL.N,,,1,spin-off from Fortive (no IPO lockup)
+AMRZ.N,,,1,spin-off from Holcim
+JBS.N,,,1,US listing of existing company
+SKYD.N,,,1,merger with Paramount (not an IPO)
+Q.N,,,1,spin-off from DuPont
+VNOM.OQ,,,1,existing company reorganization
+CEPF.OQ,,,1,SPAC
+SOLS.OQ,,,1,spin-off from Honeywell
+VSNT.OQ,,,1,spin-off from Comcast
+LLYVA.OQ,,,1,split-off from Liberty Media
+MKSI.OQ,,,1,existing company relisting/reorganization
+SUNB.N,,,1,primary listing moved from London (not an IPO)
+VGNT.N,,,1,spin-off from Aptiv
+FDXF.N,,,1,spin-off from FedEx
+XOM.N,,,1,holding-company reorganization
+BIP.N,,,1,corporate reorganization
+NVRI.N,,,1,reincorporation of existing company
+MSGR.N,,,1,spin-off from MSG Sports
+CDLR.N,,,1,already listed in Oslo (US listing)
+WSE.OQ,,,1,primary listing moved from London
+KYIV.OQ,,,1,SPAC merger
+PURR.OQ,,,1,SPAC/merger vehicle
+XXI.N,,,1,SPAC merger
+HBNB.OQ,,,1,SPAC merger
+VYLR.N,,,1,S&P 500 member within weeks of listing: almost certainly a spin-off; verify
+CBRS.OQ,2026-11-09,,,staggered lockup; final expiry 2026-11-09 per prospectus reporting
+ANT.OQ,2026-12-15,1,,first major tranche 2026-12-15; fast-entry eligible (top-40 cap) so treated as index control
