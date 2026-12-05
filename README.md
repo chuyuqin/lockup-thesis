@@ -1,4 +1,4 @@
-# The Unlock Relief Rally
+# Buying the Bounce After IPO Lockups
 
 [Website](https://chuyuqin.github.io/lockup-thesis/) · FINTECH 535 research tracker.
 
