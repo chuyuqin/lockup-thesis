@@ -13,14 +13,16 @@ python build_tracker.py
 python -m http.server 8000 --directory docs
 ```
 
-Open http://localhost:8000. GitHub Pages serves main /docs.
+Open http://localhost:8000. GitHub Pages publishes the docs artifact through Actions.
 The repository stores source inputs, the accounting code, and generated tracker JSON.
 
 ## Daily updates
 
 The GitHub Action runs at 22:37 UTC on weekdays (17:37 EST / 18:37 EDT).
 It fills new/missing Yahoo closes and volumes, preserves stored source observations,
-runs accounting tests and rebuilds/commits the tracker. New IPOs require a manual LSEG
+runs accounting tests, rebuilds/commits the tracker, and explicitly deploys the docs
+artifact to GitHub Pages. Manual runs and pushes changing docs or the nightly workflow
+also run this pipeline. Unfinished daily bars are excluded (10-minute close buffer). New IPOs require a manual LSEG
 refresh with Workspace open, `pip install lseg-data`, then `python pull_lseg.py`.
 Review and commit a refreshed universe deliberately: current screening/membership can
 change historical sample composition. Preserve the original inputs in Git before refreshing.

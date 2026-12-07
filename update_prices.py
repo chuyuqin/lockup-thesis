@@ -6,6 +6,7 @@ The LSEG seed (pull_lseg.py) stays the source of history; Yahoo only fills new d
 import os
 import pandas as pd
 import yfinance as yf
+import exchange_calendars as xcals
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -20,7 +21,16 @@ for _, r in ipos.iterrows():
 
 start = (px.index.max() - pd.Timedelta(days=10)).strftime("%Y-%m-%d")
 tickers = sorted(set(ric_to_yf.values()))
-raw = yf.download(tickers, start=start, auto_adjust=False, progress=False, threads=True)
+# Daily bars may include today's unfinished session. Admit closed sessions only.
+now = pd.Timestamp.now(tz="UTC")
+calendar = xcals.get_calendar("XNYS", start=now.date() - pd.Timedelta(days=20),
+                             end=now.date() + pd.Timedelta(days=1))
+closed = calendar.schedule[calendar.schedule["close"] <= now - pd.Timedelta(minutes=10)]
+if closed.empty:
+    raise RuntimeError("No completed exchange session available")
+last_closed = closed.index[-1].tz_localize(None)
+end = (last_closed + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+raw = yf.download(tickers, start=start, end=end, auto_adjust=False, progress=False, threads=True)
 close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": tickers[0]})
 
 if close.empty or close.dropna(how="all").empty:
