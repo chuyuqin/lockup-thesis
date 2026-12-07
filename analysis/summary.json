@@ -1,0 +1,43 @@
+{
+  "n": 96,
+  "estimated_dates": 95,
+  "rank_correlation": -0.1352550189907759,
+  "avg_sag": -0.05957914583333334,
+  "avg_pop": 0.045111708333333334,
+  "positive_events": 63,
+  "median_pop": 0.041408,
+  "bins": [
+    {
+      "group_label": "Biggest earlier decline",
+      "bounce": 0.07157659375,
+      "n": 32
+    },
+    {
+      "group_label": "Middle",
+      "bounce": 0.03140175,
+      "n": 32
+    },
+    {
+      "group_label": "Smallest decline / rise",
+      "bounce": 0.03235678125,
+      "n": 32
+    }
+  ],
+  "example": {
+    "ticker": "CBRS",
+    "event_date": "2026-11-09",
+    "entry": "2026-11-05",
+    "exit": "2026-11-11",
+    "beta": 2.1002480196879527,
+    "stock_entry": 81.71,
+    "stock_exit": 101.08,
+    "qqq_entry": 647.05,
+    "qqq_exit": 690.38,
+    "stock_return": 0.23705788765145042,
+    "qqq_return": 0.06696545861989045,
+    "stock_profit_per_1000": 237.05788765145041,
+    "qqq_short_profit_per_1000_stock": -140.64407185392048,
+    "hedged_gross_profit_per_1000_stock": 96.41381579752995,
+    "hedged_net_return": 0.089731
+  }
+}
