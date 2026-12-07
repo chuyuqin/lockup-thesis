@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 03:52 UTC",
+ "generated": "2026-12-07 17:56 UTC",
  "last_price_date": "2026-12-04",
  "inception": "2026-12-04",
  "params": {
@@ -2611,7 +2611,7 @@
   }
  ],
  "stats": {
-  "sharpe_net_pre": 2.7367274259692076,
+  "sharpe_net_pre": 2.736727425969206,
   "sharpe_net_post": null,
   "ann_vol_net": 0.096235,
   "post_return_net": null,
