@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07 18:04 UTC",
- "last_price_date": "2026-12-04",
+ "generated": "2026-12-08 07:52 UTC",
+ "last_price_date": "2026-12-07",
  "inception": "2026-12-04",
  "params": {
   "portfolio_slots": 10,
@@ -19,7 +19,7 @@
   "events_trade": 96,
   "events_control": 0,
   "event_chart_sample": 92,
-  "upcoming": 39,
+  "upcoming": 36,
   "estimated_closed": 95
  },
  "avg_path": {
@@ -185,7 +185,7 @@
   }
  },
  "size": {
-  "median_lock_float": 0.56704,
+  "median_lock_float": 0.584612,
   "n_big": 45,
   "n_small": 47
  },
@@ -2599,8 +2599,14 @@
   {
    "d": "2026-12-04",
    "gross": 1.575605,
-   "net": 1.510766,
-   "n": 3
+   "net": 1.510539,
+   "n": 4
+  },
+  {
+   "d": "2026-12-07",
+   "gross": 1.560386,
+   "net": 1.495931,
+   "n": 4
   }
  ],
  "paper_equity": [
@@ -2608,12 +2614,17 @@
    "d": "2026-12-04",
    "net": 1.0,
    "n": 0
+  },
+  {
+   "d": "2026-12-07",
+   "net": 1.0,
+   "n": 0
   }
  ],
  "stats": {
-  "sharpe_net_pre": 2.7367274259692076,
+  "sharpe_net_pre": 2.735880887245892,
   "sharpe_net_post": null,
-  "ann_vol_net": 0.096235,
+  "ann_vol_net": 0.09623,
   "post_return_net": null,
   "post_days_below_cash": 0,
   "n_closed_trades": 96,
@@ -2684,43 +2695,22 @@
  ],
  "recent": [
   {
-   "ric": "PBLS.OQ",
-   "ticker": "PBLS",
-   "name": "Parabilis Medicines Inc",
+   "ric": "FRBT.OQ",
+   "ticker": "FRBT",
+   "name": "Forbright Inc",
    "group": "trade",
-   "ipo_date": "2026-06-10",
-   "unlock_date": "2026-12-07",
+   "ipo_date": "2026-06-11",
+   "unlock_date": "2026-12-08",
    "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.175501,
-   "lock_adv_days": 85.691611,
-   "day0": "2026-12-07",
-   "beta": 0.63,
+   "lock_float": 1.777637,
+   "lock_adv_days": 868.875444,
+   "day0": "2026-12-08",
+   "beta": 0.5,
    "car_to_day0": null,
-   "sag": -0.188149,
+   "sag": 0.055118,
    "pop": null,
-   "trade_gross": 0.077634,
-   "trade_net": 0.075999,
-   "status": "open",
-   "post_inception": false,
-   "size": "small"
-  },
-  {
-   "ric": "EROC.N",
-   "ticker": "EROC",
-   "name": "ERock Inc",
-   "group": "trade",
-   "ipo_date": "2026-06-10",
-   "unlock_date": "2026-12-07",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 10.428992,
-   "lock_adv_days": 283.29988,
-   "day0": "2026-12-07",
-   "beta": 2.5,
-   "car_to_day0": null,
-   "sag": -0.173919,
-   "pop": null,
-   "trade_gross": -0.01479,
-   "trade_net": -0.018319,
+   "trade_gross": -0.006573,
+   "trade_net": -0.008079,
    "status": "open",
    "post_inception": false,
    "size": "big"
@@ -2737,56 +2727,56 @@
    "lock_adv_days": 35.102391,
    "day0": "2026-12-07",
    "beta": 0.5,
-   "car_to_day0": null,
+   "car_to_day0": 0.049664,
    "sag": -0.073518,
    "pop": null,
-   "trade_gross": -0.00295,
-   "trade_net": -0.004456,
+   "trade_gross": 0.006213,
+   "trade_net": 0.004702,
    "status": "open",
    "post_inception": false,
    "size": "small"
   },
   {
-   "ric": "SSMR.N",
-   "ticker": "SSMR",
-   "name": "Sunshine Silver Mining & Refining Co",
+   "ric": "EROC.N",
+   "ticker": "EROC",
+   "name": "ERock Inc",
    "group": "trade",
-   "ipo_date": "2026-06-04",
-   "unlock_date": "2026-12-01",
+   "ipo_date": "2026-06-10",
+   "unlock_date": "2026-12-07",
    "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.016653,
-   "lock_adv_days": 4.181559,
-   "day0": "2026-12-01",
-   "beta": 0.87,
-   "car_to_day0": 0.011718,
-   "sag": -0.169343,
-   "pop": 0.121135,
-   "trade_gross": 0.127915,
-   "trade_net": 0.123959,
-   "status": "closed",
-   "post_inception": false,
-   "size": "small"
-  },
-  {
-   "ric": "INIO.OQ",
-   "ticker": "INIO",
-   "name": "Innio NV",
-   "group": "trade",
-   "ipo_date": "2026-06-04",
-   "unlock_date": "2026-12-01",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.830588,
-   "lock_adv_days": 214.719411,
-   "day0": "2026-12-01",
-   "beta": 2.01,
-   "car_to_day0": 0.031275,
-   "sag": -0.114302,
-   "pop": 0.13685,
-   "trade_gross": 0.149807,
-   "trade_net": 0.143416,
-   "status": "closed",
+   "lock_float": 10.428992,
+   "lock_adv_days": 283.29988,
+   "day0": "2026-12-07",
+   "beta": 2.5,
+   "car_to_day0": -0.044385,
+   "sag": -0.173919,
+   "pop": null,
+   "trade_gross": 0.010708,
+   "trade_net": 0.00715,
+   "status": "open",
    "post_inception": false,
    "size": "big"
+  },
+  {
+   "ric": "PBLS.OQ",
+   "ticker": "PBLS",
+   "name": "Parabilis Medicines Inc",
+   "group": "trade",
+   "ipo_date": "2026-06-10",
+   "unlock_date": "2026-12-07",
+   "lockup_source": "180-day rule (verify)",
+   "lock_float": 0.175501,
+   "lock_adv_days": 85.691611,
+   "day0": "2026-12-07",
+   "beta": 0.63,
+   "car_to_day0": 0.422234,
+   "sag": -0.188149,
+   "pop": null,
+   "trade_gross": -0.04758,
+   "trade_net": -0.049222,
+   "status": "open",
+   "post_inception": false,
+   "size": "small"
   },
   {
    "ric": "QNT.OQ",
@@ -2810,6 +2800,27 @@
    "size": "big"
   },
   {
+   "ric": "SSMR.N",
+   "ticker": "SSMR",
+   "name": "Sunshine Silver Mining & Refining Co",
+   "group": "trade",
+   "ipo_date": "2026-06-04",
+   "unlock_date": "2026-12-01",
+   "lockup_source": "180-day rule (verify)",
+   "lock_float": 0.016653,
+   "lock_adv_days": 4.181559,
+   "day0": "2026-12-01",
+   "beta": 0.87,
+   "car_to_day0": 0.011718,
+   "sag": -0.169343,
+   "pop": 0.121135,
+   "trade_gross": 0.127915,
+   "trade_net": 0.123959,
+   "status": "closed",
+   "post_inception": false,
+   "size": "small"
+  },
+  {
    "ric": "LFTO.OQ",
    "ticker": "LFTO",
    "name": "Liftoff Mobile Inc",
@@ -2826,6 +2837,27 @@
    "pop": -0.042894,
    "trade_gross": -0.04916,
    "trade_net": -0.052167,
+   "status": "closed",
+   "post_inception": false,
+   "size": "big"
+  },
+  {
+   "ric": "INIO.OQ",
+   "ticker": "INIO",
+   "name": "Innio NV",
+   "group": "trade",
+   "ipo_date": "2026-06-04",
+   "unlock_date": "2026-12-01",
+   "lockup_source": "180-day rule (verify)",
+   "lock_float": 0.830588,
+   "lock_adv_days": 214.719411,
+   "day0": "2026-12-01",
+   "beta": 2.01,
+   "car_to_day0": 0.031275,
+   "sag": -0.114302,
+   "pop": 0.13685,
+   "trade_gross": 0.149807,
+   "trade_net": 0.143416,
    "status": "closed",
    "post_inception": false,
    "size": "big"
@@ -2915,6 +2947,27 @@
    "size": "small"
   },
   {
+   "ric": "GMRS.N",
+   "ticker": "GMRS",
+   "name": "GMR Solutions Inc",
+   "group": "trade",
+   "ipo_date": "2026-05-13",
+   "unlock_date": "2026-11-09",
+   "lockup_source": "180-day rule (verify)",
+   "lock_float": 0.396666,
+   "lock_adv_days": 116.511725,
+   "day0": "2026-11-09",
+   "beta": 0.5,
+   "car_to_day0": -0.075002,
+   "sag": -0.291144,
+   "pop": -0.087336,
+   "trade_gross": -0.093435,
+   "trade_net": -0.096433,
+   "status": "closed",
+   "post_inception": false,
+   "size": "small"
+  },
+  {
    "ric": "FRVO.OQ",
    "ticker": "FRVO",
    "name": "Fervo Energy Co",
@@ -2957,22 +3010,22 @@
    "size": "small"
   },
   {
-   "ric": "GMRS.N",
-   "ticker": "GMRS",
-   "name": "GMR Solutions Inc",
+   "ric": "MOBI.OQ",
+   "ticker": "MOBI",
+   "name": "Mobia Medical Inc",
    "group": "trade",
-   "ipo_date": "2026-05-13",
-   "unlock_date": "2026-11-09",
+   "ipo_date": "2026-05-08",
+   "unlock_date": "2026-11-04",
    "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.396666,
-   "lock_adv_days": 116.511725,
-   "day0": "2026-11-09",
+   "lock_float": 0.037873,
+   "lock_adv_days": 22.784725,
+   "day0": "2026-11-04",
    "beta": 0.5,
-   "car_to_day0": -0.075002,
-   "sag": -0.291144,
-   "pop": -0.087336,
-   "trade_gross": -0.093435,
-   "trade_net": -0.096433,
+   "car_to_day0": 0.075034,
+   "sag": -0.379998,
+   "pop": 0.13054,
+   "trade_gross": 0.129567,
+   "trade_net": 0.126451,
    "status": "closed",
    "post_inception": false,
    "size": "small"
@@ -2994,27 +3047,6 @@
    "pop": 0.021865,
    "trade_gross": 0.012546,
    "trade_net": 0.009032,
-   "status": "closed",
-   "post_inception": false,
-   "size": "small"
-  },
-  {
-   "ric": "MOBI.OQ",
-   "ticker": "MOBI",
-   "name": "Mobia Medical Inc",
-   "group": "trade",
-   "ipo_date": "2026-05-08",
-   "unlock_date": "2026-11-04",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.037873,
-   "lock_adv_days": 22.784725,
-   "day0": "2026-11-04",
-   "beta": 0.5,
-   "car_to_day0": 0.075034,
-   "sag": -0.379998,
-   "pop": 0.13054,
-   "trade_gross": 0.129567,
-   "trade_net": 0.126451,
    "status": "closed",
    "post_inception": false,
    "size": "small"
@@ -3188,27 +3220,6 @@
    "size": "big"
   },
   {
-   "ric": "KLRA.OQ",
-   "ticker": "KLRA",
-   "name": "Kailera Therapeutics Inc",
-   "group": "trade",
-   "ipo_date": "2026-04-17",
-   "unlock_date": "2026-10-14",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.46907,
-   "lock_adv_days": 79.719126,
-   "day0": "2026-10-14",
-   "beta": 0.86,
-   "car_to_day0": -0.486005,
-   "sag": -0.361672,
-   "pop": 0.041019,
-   "trade_gross": 0.034537,
-   "trade_net": 0.030833,
-   "status": "closed",
-   "post_inception": false,
-   "size": "small"
-  },
-  {
    "ric": "AVEX.N",
    "ticker": "AVEX",
    "name": "AEVEX Corp",
@@ -3228,6 +3239,27 @@
    "status": "closed",
    "post_inception": false,
    "size": "big"
+  },
+  {
+   "ric": "KLRA.OQ",
+   "ticker": "KLRA",
+   "name": "Kailera Therapeutics Inc",
+   "group": "trade",
+   "ipo_date": "2026-04-17",
+   "unlock_date": "2026-10-14",
+   "lockup_source": "180-day rule (verify)",
+   "lock_float": 0.46907,
+   "lock_adv_days": 79.719126,
+   "day0": "2026-10-14",
+   "beta": 0.86,
+   "car_to_day0": -0.486005,
+   "sag": -0.361672,
+   "pop": 0.041019,
+   "trade_gross": 0.034537,
+   "trade_net": 0.030833,
+   "status": "closed",
+   "post_inception": false,
+   "size": "small"
   },
   {
    "ric": "ALMR.OQ",
@@ -3251,27 +3283,6 @@
    "size": "small"
   },
   {
-   "ric": "MAIR.N",
-   "ticker": "MAIR",
-   "name": "Madison Air Solutions Corp",
-   "group": "trade",
-   "ipo_date": "2026-04-16",
-   "unlock_date": "2026-10-13",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 2.473828,
-   "lock_adv_days": 468.655412,
-   "day0": "2026-10-13",
-   "beta": 1.12,
-   "car_to_day0": -0.258442,
-   "sag": -0.386116,
-   "pop": 0.005506,
-   "trade_gross": 0.003783,
-   "trade_net": -0.000447,
-   "status": "closed",
-   "post_inception": false,
-   "size": "big"
-  },
-  {
    "ric": "ARXS.OQ",
    "ticker": "ARXS",
    "name": "Arxis, Inc.",
@@ -3288,6 +3299,27 @@
    "pop": 0.159221,
    "trade_gross": 0.163403,
    "trade_net": 0.158691,
+   "status": "closed",
+   "post_inception": false,
+   "size": "big"
+  },
+  {
+   "ric": "MAIR.N",
+   "ticker": "MAIR",
+   "name": "Madison Air Solutions Corp",
+   "group": "trade",
+   "ipo_date": "2026-04-16",
+   "unlock_date": "2026-10-13",
+   "lockup_source": "180-day rule (verify)",
+   "lock_float": 2.473828,
+   "lock_adv_days": 468.655412,
+   "day0": "2026-10-13",
+   "beta": 1.12,
+   "car_to_day0": -0.258442,
+   "sag": -0.386116,
+   "pop": 0.005506,
+   "trade_gross": 0.003783,
+   "trade_net": -0.000447,
    "status": "closed",
    "post_inception": false,
    "size": "big"
@@ -3921,68 +3953,26 @@
    "status": "closed",
    "post_inception": false,
    "size": "small"
-  },
-  {
-   "ric": "ALH.N",
-   "ticker": "ALH",
-   "name": "Alliance Laundry Holdings Inc.",
-   "group": "trade",
-   "ipo_date": "2025-10-09",
-   "unlock_date": "2026-04-07",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.075004,
-   "lock_adv_days": 45.739302,
-   "day0": "2026-04-07",
-   "beta": 0.82,
-   "car_to_day0": 0.013786,
-   "sag": -0.000446,
-   "pop": 0.057181,
-   "trade_gross": 0.058867,
-   "trade_net": 0.055063,
-   "status": "closed",
-   "post_inception": false,
-   "size": "small"
   }
  ],
  "active": [
   {
-   "ric": "PBLS.OQ",
-   "ticker": "PBLS",
-   "name": "Parabilis Medicines Inc",
+   "ric": "FRBT.OQ",
+   "ticker": "FRBT",
+   "name": "Forbright Inc",
    "group": "trade",
-   "ipo_date": "2026-06-10",
-   "unlock_date": "2026-12-07",
+   "ipo_date": "2026-06-11",
+   "unlock_date": "2026-12-08",
    "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.175501,
-   "lock_adv_days": 85.691611,
-   "day0": "2026-12-07",
-   "beta": 0.63,
+   "lock_float": 1.777637,
+   "lock_adv_days": 868.875444,
+   "day0": "2026-12-08",
+   "beta": 0.5,
    "car_to_day0": null,
-   "sag": -0.188149,
+   "sag": 0.055118,
    "pop": null,
-   "trade_gross": 0.077634,
-   "trade_net": 0.075999,
-   "status": "open",
-   "post_inception": false,
-   "size": "small"
-  },
-  {
-   "ric": "EROC.N",
-   "ticker": "EROC",
-   "name": "ERock Inc",
-   "group": "trade",
-   "ipo_date": "2026-06-10",
-   "unlock_date": "2026-12-07",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 10.428992,
-   "lock_adv_days": 283.29988,
-   "day0": "2026-12-07",
-   "beta": 2.5,
-   "car_to_day0": null,
-   "sag": -0.173919,
-   "pop": null,
-   "trade_gross": -0.01479,
-   "trade_net": -0.018319,
+   "trade_gross": -0.006573,
+   "trade_net": -0.008079,
    "status": "open",
    "post_inception": false,
    "size": "big"
@@ -3999,44 +3989,14 @@
    "lock_adv_days": 35.102391,
    "day0": "2026-12-07",
    "beta": 0.5,
-   "car_to_day0": null,
+   "car_to_day0": 0.049664,
    "sag": -0.073518,
    "pop": null,
-   "trade_gross": -0.00295,
-   "trade_net": -0.004456,
+   "trade_gross": 0.006213,
+   "trade_net": 0.004702,
    "status": "open",
    "post_inception": false,
    "size": "small"
-  }
- ],
- "upcoming": [
-  {
-   "ric": "WHK.N",
-   "ticker": "WHK",
-   "name": "Whitehawk Minerals Corp",
-   "group": "trade",
-   "ipo_date": "2026-06-09",
-   "unlock_date": "2026-12-06",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.066422,
-   "lock_adv_days": 35.102391,
-   "entry_date": "2026-12-03",
-   "bdays_to_unlock": 1,
-   "position": "open"
-  },
-  {
-   "ric": "PBLS.OQ",
-   "ticker": "PBLS",
-   "name": "Parabilis Medicines Inc",
-   "group": "trade",
-   "ipo_date": "2026-06-10",
-   "unlock_date": "2026-12-07",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.175501,
-   "lock_adv_days": 85.691611,
-   "entry_date": "2026-12-03",
-   "bdays_to_unlock": 1,
-   "position": "open"
   },
   {
    "ric": "EROC.N",
@@ -4048,10 +4008,40 @@
    "lockup_source": "180-day rule (verify)",
    "lock_float": 10.428992,
    "lock_adv_days": 283.29988,
-   "entry_date": "2026-12-03",
-   "bdays_to_unlock": 1,
-   "position": "open"
+   "day0": "2026-12-07",
+   "beta": 2.5,
+   "car_to_day0": -0.044385,
+   "sag": -0.173919,
+   "pop": null,
+   "trade_gross": 0.010708,
+   "trade_net": 0.00715,
+   "status": "open",
+   "post_inception": false,
+   "size": "big"
   },
+  {
+   "ric": "PBLS.OQ",
+   "ticker": "PBLS",
+   "name": "Parabilis Medicines Inc",
+   "group": "trade",
+   "ipo_date": "2026-06-10",
+   "unlock_date": "2026-12-07",
+   "lockup_source": "180-day rule (verify)",
+   "lock_float": 0.175501,
+   "lock_adv_days": 85.691611,
+   "day0": "2026-12-07",
+   "beta": 0.63,
+   "car_to_day0": 0.422234,
+   "sag": -0.188149,
+   "pop": null,
+   "trade_gross": -0.04758,
+   "trade_net": -0.049222,
+   "status": "open",
+   "post_inception": false,
+   "size": "small"
+  }
+ ],
+ "upcoming": [
   {
    "ric": "FRBT.OQ",
    "ticker": "FRBT",
@@ -4063,8 +4053,8 @@
    "lock_float": 1.777637,
    "lock_adv_days": 868.875444,
    "entry_date": "2026-12-04",
-   "bdays_to_unlock": 2,
-   "position": "enter today"
+   "bdays_to_unlock": 1,
+   "position": "open"
   },
   {
    "ric": "ANT.OQ",
@@ -4075,9 +4065,9 @@
    "unlock_date": "2026-12-15",
    "lockup_source": "manual override",
    "lock_float": 1.208016,
-   "lock_adv_days": 153.155632,
+   "lock_adv_days": 137.314623,
    "entry_date": "2026-12-11",
-   "bdays_to_unlock": 7,
+   "bdays_to_unlock": 6,
    "position": "waiting"
   },
   {
@@ -4089,9 +4079,9 @@
    "unlock_date": "2026-12-22",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.308818,
-   "lock_adv_days": 83.99723,
+   "lock_adv_days": 77.641174,
    "entry_date": "2026-12-18",
-   "bdays_to_unlock": 12,
+   "bdays_to_unlock": 11,
    "position": "waiting"
   },
   {
@@ -4103,9 +4093,9 @@
    "unlock_date": "2026-12-23",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.007729,
-   "lock_adv_days": 2.058783,
+   "lock_adv_days": 1.798334,
    "entry_date": "2026-12-21",
-   "bdays_to_unlock": 13,
+   "bdays_to_unlock": 12,
    "position": "waiting"
   },
   {
@@ -4117,9 +4107,9 @@
    "unlock_date": "2026-12-23",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.004342,
-   "lock_adv_days": 3.60925,
+   "lock_adv_days": 2.857902,
    "entry_date": "2026-12-21",
-   "bdays_to_unlock": 13,
+   "bdays_to_unlock": 12,
    "position": "waiting"
   },
   {
@@ -4131,9 +4121,9 @@
    "unlock_date": "2026-12-23",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.003748,
-   "lock_adv_days": 1.249243,
+   "lock_adv_days": 1.123918,
    "entry_date": "2026-12-21",
-   "bdays_to_unlock": 13,
+   "bdays_to_unlock": 12,
    "position": "waiting"
   },
   {
@@ -4145,9 +4135,9 @@
    "unlock_date": "2026-12-28",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.669561,
-   "lock_adv_days": 220.323339,
+   "lock_adv_days": 185.327374,
    "entry_date": "2026-12-23",
-   "bdays_to_unlock": 15,
+   "bdays_to_unlock": 14,
    "position": "waiting"
   },
   {
@@ -4159,9 +4149,9 @@
    "unlock_date": "2026-12-28",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.720766,
-   "lock_adv_days": 469.180409,
+   "lock_adv_days": 383.093058,
    "entry_date": "2026-12-23",
-   "bdays_to_unlock": 15,
+   "bdays_to_unlock": 14,
    "position": "waiting"
   },
   {
@@ -4173,9 +4163,9 @@
    "unlock_date": "2027-01-12",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.767,
-   "lock_adv_days": 188.52424,
+   "lock_adv_days": 164.832876,
    "entry_date": "2027-01-08",
-   "bdays_to_unlock": 25,
+   "bdays_to_unlock": 24,
    "position": "waiting"
   },
   {
@@ -4187,9 +4177,9 @@
    "unlock_date": "2027-01-12",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 2.073637,
-   "lock_adv_days": 1346.718863,
+   "lock_adv_days": 1013.721528,
    "entry_date": "2027-01-08",
-   "bdays_to_unlock": 25,
+   "bdays_to_unlock": 24,
    "position": "waiting"
   },
   {
@@ -4201,9 +4191,9 @@
    "unlock_date": "2027-01-24",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.022832,
-   "lock_adv_days": 7.968318,
+   "lock_adv_days": 7.559046,
    "entry_date": "2027-01-21",
-   "bdays_to_unlock": 33,
+   "bdays_to_unlock": 32,
    "position": "waiting"
   },
   {
@@ -4215,9 +4205,9 @@
    "unlock_date": "2027-01-25",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.110137,
-   "lock_adv_days": 17.016195,
+   "lock_adv_days": 15.257059,
    "entry_date": "2027-01-21",
-   "bdays_to_unlock": 33,
+   "bdays_to_unlock": 32,
    "position": "waiting"
   },
   {
@@ -4229,9 +4219,9 @@
    "unlock_date": "2027-01-25",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 8.878505,
-   "lock_adv_days": 16504.373659,
+   "lock_adv_days": 14573.234338,
    "entry_date": "2027-01-21",
-   "bdays_to_unlock": 33,
+   "bdays_to_unlock": 32,
    "position": "waiting"
   },
   {
@@ -4243,9 +4233,9 @@
    "unlock_date": "2027-01-26",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 2.277144,
-   "lock_adv_days": 194.998301,
+   "lock_adv_days": 167.400448,
    "entry_date": "2027-01-22",
-   "bdays_to_unlock": 34,
+   "bdays_to_unlock": 33,
    "position": "waiting"
   },
   {
@@ -4257,9 +4247,9 @@
    "unlock_date": "2027-01-26",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 5.901652,
-   "lock_adv_days": 458.752128,
+   "lock_adv_days": 374.618927,
    "entry_date": "2027-01-22",
-   "bdays_to_unlock": 34,
+   "bdays_to_unlock": 33,
    "position": "waiting"
   },
   {
@@ -4271,9 +4261,9 @@
    "unlock_date": "2027-01-27",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.387969,
-   "lock_adv_days": 130.971071,
+   "lock_adv_days": 117.541368,
    "entry_date": "2027-01-25",
-   "bdays_to_unlock": 35,
+   "bdays_to_unlock": 34,
    "position": "waiting"
   },
   {
@@ -4285,9 +4275,9 @@
    "unlock_date": "2027-02-01",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.556957,
-   "lock_adv_days": 249.291482,
+   "lock_adv_days": 229.868818,
    "entry_date": "2027-01-28",
-   "bdays_to_unlock": 38,
+   "bdays_to_unlock": 37,
    "position": "waiting"
   },
   {
@@ -4299,9 +4289,9 @@
    "unlock_date": "2027-02-02",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.837104,
-   "lock_adv_days": 275.295559,
+   "lock_adv_days": 245.54793,
    "entry_date": "2027-01-29",
-   "bdays_to_unlock": 39,
+   "bdays_to_unlock": 38,
    "position": "waiting"
   },
   {
@@ -4313,9 +4303,9 @@
    "unlock_date": "2027-02-03",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.208157,
-   "lock_adv_days": 161.328148,
+   "lock_adv_days": 135.635819,
    "entry_date": "2027-02-01",
-   "bdays_to_unlock": 40,
+   "bdays_to_unlock": 39,
    "position": "waiting"
   },
   {
@@ -4329,7 +4319,7 @@
    "lock_float": null,
    "lock_adv_days": null,
    "entry_date": "2027-02-04",
-   "bdays_to_unlock": 43,
+   "bdays_to_unlock": 42,
    "position": "waiting"
   },
   {
@@ -4341,9 +4331,9 @@
    "unlock_date": "2027-02-15",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.195959,
-   "lock_adv_days": 198.6001,
+   "lock_adv_days": 207.78631,
    "entry_date": "2027-02-11",
-   "bdays_to_unlock": 48,
+   "bdays_to_unlock": 47,
    "position": "waiting"
   },
   {
@@ -4355,9 +4345,9 @@
    "unlock_date": "2027-03-09",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.102554,
-   "lock_adv_days": 471.521841,
+   "lock_adv_days": 419.809079,
    "entry_date": "2027-03-05",
-   "bdays_to_unlock": 63,
+   "bdays_to_unlock": 62,
    "position": "waiting"
   },
   {
@@ -4369,9 +4359,9 @@
    "unlock_date": "2027-03-15",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.002313,
-   "lock_adv_days": 2.025217,
+   "lock_adv_days": 1.761658,
    "entry_date": "2027-03-11",
-   "bdays_to_unlock": 67,
+   "bdays_to_unlock": 66,
    "position": "waiting"
   },
   {
@@ -4383,9 +4373,9 @@
    "unlock_date": "2027-03-17",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.301605,
-   "lock_adv_days": 144.757983,
+   "lock_adv_days": 122.916725,
    "entry_date": "2027-03-15",
-   "bdays_to_unlock": 69,
+   "bdays_to_unlock": 68,
    "position": "waiting"
   },
   {
@@ -4397,9 +4387,9 @@
    "unlock_date": "2027-03-17",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 2.360485,
-   "lock_adv_days": 1631.025227,
+   "lock_adv_days": 1480.851447,
    "entry_date": "2027-03-15",
-   "bdays_to_unlock": 69,
+   "bdays_to_unlock": 68,
    "position": "waiting"
   },
   {
@@ -4411,9 +4401,9 @@
    "unlock_date": "2027-03-21",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.244982,
-   "lock_adv_days": 524.727438,
+   "lock_adv_days": 463.420274,
    "entry_date": "2027-03-18",
-   "bdays_to_unlock": 72,
+   "bdays_to_unlock": 71,
    "position": "waiting"
   },
   {
@@ -4425,9 +4415,9 @@
    "unlock_date": "2027-03-24",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.643125,
-   "lock_adv_days": 556.845433,
+   "lock_adv_days": 467.151397,
    "entry_date": "2027-03-22",
-   "bdays_to_unlock": 74,
+   "bdays_to_unlock": 73,
    "position": "waiting"
   },
   {
@@ -4441,7 +4431,7 @@
    "lock_float": null,
    "lock_adv_days": null,
    "entry_date": "2027-03-24",
-   "bdays_to_unlock": 76,
+   "bdays_to_unlock": 75,
    "position": "waiting"
   },
   {
@@ -4453,9 +4443,9 @@
    "unlock_date": "2027-04-13",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.079811,
-   "lock_adv_days": 33.75871,
+   "lock_adv_days": 31.709398,
    "entry_date": "2027-04-09",
-   "bdays_to_unlock": 87,
+   "bdays_to_unlock": 86,
    "position": "waiting"
   },
   {
@@ -4467,9 +4457,9 @@
    "unlock_date": "2027-04-14",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.079156,
-   "lock_adv_days": 64.293782,
+   "lock_adv_days": 53.690413,
    "entry_date": "2027-04-12",
-   "bdays_to_unlock": 88,
+   "bdays_to_unlock": 87,
    "position": "waiting"
   },
   {
@@ -4481,9 +4471,9 @@
    "unlock_date": "2027-04-21",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.122221,
-   "lock_adv_days": 82.867002,
+   "lock_adv_days": 70.257301,
    "entry_date": "2027-04-19",
-   "bdays_to_unlock": 93,
+   "bdays_to_unlock": 92,
    "position": "waiting"
   },
   {
@@ -4495,9 +4485,9 @@
    "unlock_date": "2027-04-28",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.423976,
-   "lock_adv_days": 505.250106,
+   "lock_adv_days": 468.316976,
    "entry_date": "2027-04-26",
-   "bdays_to_unlock": 98,
+   "bdays_to_unlock": 97,
    "position": "waiting"
   },
   {
@@ -4509,9 +4499,9 @@
    "unlock_date": "2027-04-28",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.321128,
-   "lock_adv_days": 139.109499,
+   "lock_adv_days": 115.841538,
    "entry_date": "2027-04-26",
-   "bdays_to_unlock": 98,
+   "bdays_to_unlock": 97,
    "position": "waiting"
   },
   {
@@ -4523,9 +4513,9 @@
    "unlock_date": "2027-05-04",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.350255,
-   "lock_adv_days": 104.618912,
+   "lock_adv_days": 80.976924,
    "entry_date": "2027-04-30",
-   "bdays_to_unlock": 102,
+   "bdays_to_unlock": 101,
    "position": "waiting"
   },
   {
@@ -4539,7 +4529,7 @@
    "lock_float": null,
    "lock_adv_days": null,
    "entry_date": "2027-05-10",
-   "bdays_to_unlock": 108,
+   "bdays_to_unlock": 107,
    "position": "waiting"
   },
   {
@@ -4551,9 +4541,9 @@
    "unlock_date": "2027-05-12",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.349585,
-   "lock_adv_days": 330.117459,
+   "lock_adv_days": 312.757837,
    "entry_date": "2027-05-10",
-   "bdays_to_unlock": 108,
+   "bdays_to_unlock": 107,
    "position": "waiting"
   }
  ]
