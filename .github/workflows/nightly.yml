@@ -20,6 +20,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 
@@ -43,6 +44,31 @@ jobs:
         run: python server_handoff.py --output integration/server_readiness.json
       - name: Rebuild tracker
         run: python build_tracker.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Package updated website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - name: Wait for branch Pages builds
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Branch publishing may run alongside this explicit artifact deployment.
+            // Finish it first; commit refreshed files only after our deployment.
+            for (let attempt = 0; attempt < 90; attempt++) {
+              const {data} = await github.rest.actions.listWorkflowRunsForRepo({
+                ...context.repo, event: 'dynamic', per_page: 30
+              });
+              const busy = data.workflow_runs.some(run =>
+                run.name === 'pages build and deployment' && run.status !== 'completed');
+              if (!busy) return;
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+            throw new Error('An earlier Pages build did not finish in time');
+      - name: Publish updated website
+        id: deployment
+        uses: actions/deploy-pages@v4
       - name: Commit
         run: |
           git config user.name "tracker-bot"
@@ -50,12 +76,3 @@ jobs:
           git add data/prices.csv data/volume.csv docs/data/tracker.json integration/server_readiness.json
           git diff --cached --quiet || git commit -m "nightly tracker $(date -u +%F)"
           git push
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Package updated website
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: docs
-      - name: Publish updated website
-        id: deployment
-        uses: actions/deploy-pages@v4
