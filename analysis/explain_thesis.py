@@ -15,6 +15,7 @@ repo=Path(sys.argv[1]).resolve()
 out=Path(__file__).resolve().parent
 scratch=Path(tempfile.mkdtemp(prefix='thesis-explanation-'))
 shutil.copytree(repo/'data',scratch/'data')
+shutil.copy(repo/'strategy_config.json',scratch/'strategy_config.json')
 sys.path.insert(0,str(repo))
 ns={'__file__':str(scratch/'build_tracker.py'),'__name__':'research_explanation'}
 exec(compile((repo/'build_tracker.py').read_text(),str(repo/'build_tracker.py'),'exec'),ns)

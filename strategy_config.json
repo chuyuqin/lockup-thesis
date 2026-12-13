@@ -1,0 +1,9 @@
+{
+  "entry_session_offset": -2,
+  "exit_session_offset": 2,
+  "execution_reference": "close",
+  "portfolio_slots": 10,
+  "stock_nav_per_entry": 0.1,
+  "cost_bps_per_side": 10,
+  "qqq_borrow_annual": 0.003
+}

@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-13T20:39:49.078359+00:00",
+  "mode": "readiness_check_only",
+  "ready_for_order_execution": false,
+  "orders_written": false,
+  "positions_modified": false,
+  "execution_reference": "close",
+  "stock_nav_per_entry": 0.1,
+  "portfolio_slots": 10,
+  "verified_instrument_count": 0,
+  "blockers": [
+    "Current close-to-close strategy cannot use the documented market-at-open fill rule.",
+    "Verified IPO and QQQ IB contract IDs must be supplied; tickers and LSEG RICs are not conids.",
+    "No server-owned mkt/positions.json is present; confirm the book schema and update sequence.",
+    "No server price_history.json is present; register this repo and seed only verified contracts.",
+    "Course documentation says the order resolver is not running yet; instructor confirmation is required."
+  ],
+  "sources": [
+    "https://jakevestal.github.io/server-logic-533/order.html",
+    "https://github.com/JakeVestal/server-logic-533/blob/main/SETUP.md"
+  ]
+}

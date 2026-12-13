@@ -63,3 +63,9 @@ The nonfloat ratio is not event release size. Earnings and liquidity confounds h
 not been isolated. Neither historical pattern nor a 50% sensitivity haircut establishes
 expected alpha. Verify event dates, historical eligibility, corporate actions, execution
 and fees, and test a distinct IPO cohort before treating this as a validated strategy.
+
+## Strategy settings and course-server handoff
+
+`strategy_config.json` exposes the timing, allocation, position limit and costs. Default settings preserve the existing strategy. The allocation fraction and maximum positions can be changed separately.
+
+Run `python server_handoff.py` for a read-only compatibility report. See [integration/README.md](integration/README.md) for the instructor’s actual Sanji contract and remaining prerequisites. Website automation is complete; course-server order execution is not activated.

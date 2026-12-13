@@ -9,6 +9,10 @@ on:
     paths:
       - "docs/**"
       - ".github/workflows/nightly.yml"
+      - "strategy_config.json"
+      - "build_tracker.py"
+      - "research_math.py"
+      - "server_handoff.py"
 
 concurrency:
   group: nightly-tracker
@@ -35,13 +39,15 @@ jobs:
         run: python update_prices.py
       - name: Check accounting
         run: python -m unittest discover -s tests -v
+      - name: Check server handoff readiness
+        run: python server_handoff.py --output integration/server_readiness.json
       - name: Rebuild tracker
         run: python build_tracker.py
       - name: Commit
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add data/prices.csv data/volume.csv docs/data/tracker.json
+          git add data/prices.csv data/volume.csv docs/data/tracker.json integration/server_readiness.json
           git diff --cached --quiet || git commit -m "nightly tracker $(date -u +%F)"
           git push
       - name: Configure Pages

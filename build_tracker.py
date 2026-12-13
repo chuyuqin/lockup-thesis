@@ -25,14 +25,21 @@ os.makedirs(OUT, exist_ok=True)
 
 INCEPTION = pd.Timestamp("2026-12-04")
 HEDGE = "QQQ.O"
-ENTRY, EXIT = -2, 2              # entry close, exit close (relative to day 0)
+SETTINGS = json.load(open(os.path.join(HERE, "strategy_config.json")))
+ENTRY, EXIT = SETTINGS["entry_session_offset"], SETTINGS["exit_session_offset"]              # entry close, exit close (relative to day 0)
 SIDE = 1                         # +1 = long the IPO, short beta x QQQ
 WIN = list(range(-40, 11))       # event-time window shown in the chart
 SAG = (-60, -16)                 # pre-unlock "over-anticipation" window
 LOCKUP_DAYS = 180
-BORROW_ANNUAL = 0.003              # QQQ borrow assumption; annual fee on hedge dollars
-COST_BPS = 10                    # per side, per leg
+BORROW_ANNUAL = SETTINGS["qqq_borrow_annual"]              # QQQ borrow assumption; annual fee on hedge dollars
+COST_BPS = SETTINGS["cost_bps_per_side"]                    # per side, per leg
 BETA_DEFAULT, BETA_MIN, BETA_MAX = 1.5, 0.5, 2.5
+SLOTS = SETTINGS["portfolio_slots"]
+ALLOCATION = SETTINGS["stock_nav_per_entry"]
+if SETTINGS["execution_reference"] != "close":
+    raise ValueError("Research accounting currently supports close-to-close execution only")
+if ENTRY >= 0 or EXIT <= 0 or SLOTS < 1 or not 0 < ALLOCATION <= 1 or SLOTS * ALLOCATION > 1:
+    raise ValueError("Invalid timing, allocation or capacity settings")
 
 # ---------------- load ----------------
 ipos = pd.read_csv(os.path.join(DATA, "ipos.csv"))
@@ -204,11 +211,11 @@ if not ev.empty and ev["lock_float"].notna().sum() >= 4:
 # ---------------- strategy equity curve ----------------
 # Ten independent sleeves: each entry uses 10% of then-current NAV; hold shares fixed.
 research = [t for t in portfolio_trades if t["group"] == "trade"]
-port = simulate_portfolio(px, research, HEDGE, COST_BPS / 1e4, BORROW_ANNUAL)
+port = simulate_portfolio(px, research, HEDGE, COST_BPS / 1e4, BORROW_ANNUAL, slots=SLOTS, allocation_fraction=ALLOCATION)
 # Forward paper trading requires an explicitly supplied date and a post-freeze entry.
 forward = [t for t in research if t["confirmed"] and t["entry"] >= INCEPTION]
 post = simulate_portfolio(px.loc[px.index >= INCEPTION], forward, HEDGE,
-                          COST_BPS / 1e4, BORROW_ANNUAL)
+                          COST_BPS / 1e4, BORROW_ANNUAL, slots=SLOTS, allocation_fraction=ALLOCATION)
 eq = [{"d": iso(d), "gross": clean(r.gross), "net": clean(r.net), "n": int(r.n)}
       for d, r in port.iterrows()]
 pre = port[port.index <= INCEPTION]
@@ -290,7 +297,7 @@ out = {
     "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     "last_price_date": iso(last_day),
     "inception": iso(INCEPTION),
-    "params": {"portfolio_slots": 10, "stock_nav_per_entry": 0.1, "cash_rate": 0.0, "financing_rate": 0.0, "entry": ENTRY, "exit": EXIT, "borrow": BORROW_ANNUAL, "cost_bps": COST_BPS, "hedge": HEDGE, "side": SIDE},
+    "params": {"portfolio_slots": SLOTS, "stock_nav_per_entry": ALLOCATION, "cash_rate": 0.0, "financing_rate": 0.0, "entry": ENTRY, "exit": EXIT, "borrow": BORROW_ANNUAL, "cost_bps": COST_BPS, "hedge": HEDGE, "side": SIDE},
     "counts": {"universe": int(len(ipos)), "events_trade": int(len(closed)), "events_control": n_ctrl, "event_chart_sample": n_trade,
                "upcoming": len(upcoming), "estimated_closed": int((closed.lockup_source == "180-day rule (verify)").sum())},
     "avg_path": {"trade": avg_trade, "control": avg_ctrl, "big": avg_big, "small": avg_small},

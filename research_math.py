@@ -25,13 +25,18 @@ def drawdown(nav):
     return float((e / e.cummax() - 1).min())
 
 
-def simulate_portfolio(px, trades, hedge, fee, borrow, slots=10):
+def simulate_portfolio(px, trades, hedge, fee, borrow, slots=10, allocation_fraction=None):
     """Enter at close; reserve one sleeve per trade, no within-trade rebalancing.
 
     Ten slots; each entry's stock notional is 1/10 current NAV. Simultaneous
     entries share the same sizing NAV. Exits free slots before same-close entries.
     A separate no-cost ledger generates the gross comparison.
     """
+    if type(slots) is not int or slots < 1:
+        raise ValueError("Slots must be a positive integer")
+    allocation = 1 / slots if allocation_fraction is None else allocation_fraction
+    if slots < 1 or not 0 < allocation <= 1 or slots * allocation > 1:
+        raise ValueError("Invalid allocation or slot count")
     if px.empty:
         return pd.DataFrame(columns=["gross", "net", "n"])
     nav, gross_nav, positions, rows = 1.0, 1.0, [], []
@@ -54,7 +59,7 @@ def simulate_portfolio(px, trades, hedge, fee, borrow, slots=10):
             else:
                 keep.append(t)
         positions = keep
-        size, gross_size = nav / slots, gross_nav / slots
+        size, gross_size = nav * allocation, gross_nav * allocation
         for trade in by_entry.get(day, []):
             if len(positions) >= slots:
                 continue
