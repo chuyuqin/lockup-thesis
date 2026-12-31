@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30 02:59 UTC",
- "last_price_date": "2026-12-29",
+ "generated": "2026-12-31 03:02 UTC",
+ "last_price_date": "2026-12-30",
  "inception": "2026-12-04",
  "params": {
   "portfolio_slots": 10,
@@ -16,11 +16,11 @@
  },
  "counts": {
   "universe": 135,
-  "events_trade": 104,
+  "events_trade": 106,
   "events_control": 0,
   "event_chart_sample": 100,
   "upcoming": 28,
-  "estimated_closed": 103
+  "estimated_closed": 105
  },
  "avg_path": {
   "trade": {
@@ -2749,6 +2749,12 @@
    "gross": 1.571015,
    "net": 1.502243,
    "n": 2
+  },
+  {
+   "d": "2026-12-30",
+   "gross": 1.565036,
+   "net": 1.496071,
+   "n": 0
   }
  ],
  "paper_equity": [
@@ -2836,6 +2842,11 @@
    "d": "2026-12-29",
    "net": 1.0,
    "n": 0
+  },
+  {
+   "d": "2026-12-30",
+   "net": 1.0,
+   "n": 0
   }
  ],
  "stats": {
@@ -2844,19 +2855,19 @@
   "ann_vol_net": 0.09623,
   "post_return_net": null,
   "post_days_below_cash": 0,
-  "n_closed_trades": 104,
-  "avg_trade_gross": 0.044198,
-  "avg_trade_net": 0.039861,
-  "hit_rate_net": 0.625,
-  "trade_std": 0.125542,
-  "big_n": 51,
-  "big_avg_gross": 0.055153,
-  "big_avg_net": 0.050821,
-  "big_hit_net": 0.666667,
-  "avg_sag": -0.053495,
-  "avg_pop": 0.041678,
+  "n_closed_trades": 106,
+  "avg_trade_gross": 0.043415,
+  "avg_trade_net": 0.039103,
+  "hit_rate_net": 0.622642,
+  "trade_std": 0.124682,
+  "big_n": 53,
+  "big_avg_gross": 0.053174,
+  "big_avg_net": 0.048891,
+  "big_hit_net": 0.660377,
+  "avg_sag": -0.050009,
+  "avg_pop": 0.040936,
   "med_pop": 0.037332,
-  "pop_pos": 0.663462
+  "pop_pos": 0.660377
  },
  "wrong_if": [
   {
@@ -2890,22 +2901,22 @@
  "sag_bins": [
   {
    "label": "Biggest sag",
-   "sag": -0.356527,
-   "pop_mean": 0.063598,
-   "pop_median": 0.045246,
-   "n": 35
+   "sag": -0.351452,
+   "pop_mean": 0.067757,
+   "pop_median": 0.049249,
+   "n": 36
   },
   {
    "label": "Middle",
-   "sag": -0.055926,
-   "pop_mean": 0.030075,
-   "pop_median": 0.014519,
-   "n": 34
+   "sag": -0.05186,
+   "pop_mean": 0.024175,
+   "pop_median": 0.006205,
+   "n": 35
   },
   {
    "label": "Smallest sag / rise",
-   "sag": 0.2519,
-   "pop_mean": 0.03103,
+   "sag": 0.261898,
+   "pop_mean": 0.03011,
    "pop_median": 0.040606,
    "n": 35
   }
@@ -2925,10 +2936,10 @@
    "beta": 0.5,
    "car_to_day0": -0.023222,
    "sag": 0.428184,
-   "pop": null,
-   "trade_gross": 0.058367,
-   "trade_net": 0.056849,
-   "status": "open",
+   "pop": 0.056342,
+   "trade_gross": 0.056426,
+   "trade_net": 0.053357,
+   "status": "closed",
    "post_inception": false,
    "size": "big"
   },
@@ -2946,10 +2957,10 @@
    "beta": 0.5,
    "car_to_day0": -0.314632,
    "sag": -0.165703,
-   "pop": null,
-   "trade_gross": -0.01475,
-   "trade_net": -0.016268,
-   "status": "open",
+   "pop": -0.051686,
+   "trade_gross": -0.051017,
+   "trade_net": -0.053979,
+   "status": "closed",
    "post_inception": false,
    "size": "big"
   },
@@ -4172,50 +4183,7 @@
    "size": "small"
   }
  ],
- "active": [
-  {
-   "ric": "BSP.OQ",
-   "ticker": "BSP",
-   "name": "Bending Spoons SpA",
-   "group": "trade",
-   "ipo_date": "2026-07-01",
-   "unlock_date": "2026-12-28",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 1.720766,
-   "lock_adv_days": 141.260593,
-   "day0": "2026-12-28",
-   "beta": 0.5,
-   "car_to_day0": -0.023222,
-   "sag": 0.428184,
-   "pop": null,
-   "trade_gross": 0.058367,
-   "trade_net": 0.056849,
-   "status": "open",
-   "post_inception": false,
-   "size": "big"
-  },
-  {
-   "ric": "LIME.OQ",
-   "ticker": "LIME",
-   "name": "Neutron Holdings Inc",
-   "group": "trade",
-   "ipo_date": "2026-07-01",
-   "unlock_date": "2026-12-28",
-   "lockup_source": "180-day rule (verify)",
-   "lock_float": 0.669561,
-   "lock_adv_days": 25.262994,
-   "day0": "2026-12-28",
-   "beta": 0.5,
-   "car_to_day0": -0.314632,
-   "sag": -0.165703,
-   "pop": null,
-   "trade_gross": -0.01475,
-   "trade_net": -0.016268,
-   "status": "open",
-   "post_inception": false,
-   "size": "big"
-  }
- ],
+ "active": [],
  "upcoming": [
   {
    "ric": "CSQR.N",
@@ -4226,9 +4194,9 @@
    "unlock_date": "2027-01-12",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.767,
-   "lock_adv_days": 98.569015,
+   "lock_adv_days": 98.220625,
    "entry_date": "2027-01-08",
-   "bdays_to_unlock": 9,
+   "bdays_to_unlock": 8,
    "position": "waiting"
   },
   {
@@ -4240,9 +4208,9 @@
    "unlock_date": "2027-01-12",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 2.073637,
-   "lock_adv_days": 240.046857,
+   "lock_adv_days": 233.895211,
    "entry_date": "2027-01-08",
-   "bdays_to_unlock": 9,
+   "bdays_to_unlock": 8,
    "position": "waiting"
   },
   {
@@ -4254,9 +4222,9 @@
    "unlock_date": "2027-01-24",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.022832,
-   "lock_adv_days": 3.215967,
+   "lock_adv_days": 3.128549,
    "entry_date": "2027-01-21",
-   "bdays_to_unlock": 17,
+   "bdays_to_unlock": 16,
    "position": "waiting"
   },
   {
@@ -4268,9 +4236,9 @@
    "unlock_date": "2027-01-25",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.110137,
-   "lock_adv_days": 7.223891,
+   "lock_adv_days": 7.190956,
    "entry_date": "2027-01-21",
-   "bdays_to_unlock": 17,
+   "bdays_to_unlock": 16,
    "position": "waiting"
   },
   {
@@ -4282,9 +4250,9 @@
    "unlock_date": "2027-01-25",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 8.878505,
-   "lock_adv_days": 4186.442097,
+   "lock_adv_days": 4023.786934,
    "entry_date": "2027-01-21",
-   "bdays_to_unlock": 17,
+   "bdays_to_unlock": 16,
    "position": "waiting"
   },
   {
@@ -4296,9 +4264,9 @@
    "unlock_date": "2027-01-26",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 2.277144,
-   "lock_adv_days": 60.532067,
+   "lock_adv_days": 59.268827,
    "entry_date": "2027-01-22",
-   "bdays_to_unlock": 18,
+   "bdays_to_unlock": 17,
    "position": "waiting"
   },
   {
@@ -4310,9 +4278,9 @@
    "unlock_date": "2027-01-26",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 5.901652,
-   "lock_adv_days": 146.557511,
+   "lock_adv_days": 138.287581,
    "entry_date": "2027-01-22",
-   "bdays_to_unlock": 18,
+   "bdays_to_unlock": 17,
    "position": "waiting"
   },
   {
@@ -4324,9 +4292,9 @@
    "unlock_date": "2027-01-27",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.387969,
-   "lock_adv_days": 40.370744,
+   "lock_adv_days": 38.890042,
    "entry_date": "2027-01-25",
-   "bdays_to_unlock": 19,
+   "bdays_to_unlock": 18,
    "position": "waiting"
   },
   {
@@ -4338,9 +4306,9 @@
    "unlock_date": "2027-02-01",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.556957,
-   "lock_adv_days": 37.635774,
+   "lock_adv_days": 35.740801,
    "entry_date": "2027-01-28",
-   "bdays_to_unlock": 22,
+   "bdays_to_unlock": 21,
    "position": "waiting"
   },
   {
@@ -4352,9 +4320,9 @@
    "unlock_date": "2027-02-02",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.837104,
-   "lock_adv_days": 60.002862,
+   "lock_adv_days": 57.513015,
    "entry_date": "2027-01-29",
-   "bdays_to_unlock": 23,
+   "bdays_to_unlock": 22,
    "position": "waiting"
   },
   {
@@ -4366,9 +4334,9 @@
    "unlock_date": "2027-02-03",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.208157,
-   "lock_adv_days": 25.941556,
+   "lock_adv_days": 22.915361,
    "entry_date": "2027-02-01",
-   "bdays_to_unlock": 24,
+   "bdays_to_unlock": 23,
    "position": "waiting"
   },
   {
@@ -4382,7 +4350,7 @@
    "lock_float": null,
    "lock_adv_days": null,
    "entry_date": "2027-02-04",
-   "bdays_to_unlock": 27,
+   "bdays_to_unlock": 26,
    "position": "waiting"
   },
   {
@@ -4394,9 +4362,9 @@
    "unlock_date": "2027-02-15",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.195959,
-   "lock_adv_days": 32.48552,
+   "lock_adv_days": 31.13084,
    "entry_date": "2027-02-11",
-   "bdays_to_unlock": 32,
+   "bdays_to_unlock": 31,
    "position": "waiting"
   },
   {
@@ -4408,9 +4376,9 @@
    "unlock_date": "2027-03-09",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.102554,
-   "lock_adv_days": 50.841399,
+   "lock_adv_days": 50.506076,
    "entry_date": "2027-03-05",
-   "bdays_to_unlock": 47,
+   "bdays_to_unlock": 46,
    "position": "waiting"
   },
   {
@@ -4422,9 +4390,9 @@
    "unlock_date": "2027-03-15",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.002313,
-   "lock_adv_days": 0.503512,
+   "lock_adv_days": 0.492276,
    "entry_date": "2027-03-11",
-   "bdays_to_unlock": 51,
+   "bdays_to_unlock": 50,
    "position": "waiting"
   },
   {
@@ -4436,9 +4404,9 @@
    "unlock_date": "2027-03-17",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.301605,
-   "lock_adv_days": 23.477165,
+   "lock_adv_days": 22.783203,
    "entry_date": "2027-03-15",
-   "bdays_to_unlock": 53,
+   "bdays_to_unlock": 52,
    "position": "waiting"
   },
   {
@@ -4450,9 +4418,9 @@
    "unlock_date": "2027-03-17",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 2.360485,
-   "lock_adv_days": 205.481642,
+   "lock_adv_days": 197.941837,
    "entry_date": "2027-03-15",
-   "bdays_to_unlock": 53,
+   "bdays_to_unlock": 52,
    "position": "waiting"
   },
   {
@@ -4464,9 +4432,9 @@
    "unlock_date": "2027-03-21",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.244982,
-   "lock_adv_days": 83.677413,
+   "lock_adv_days": 78.364064,
    "entry_date": "2027-03-18",
-   "bdays_to_unlock": 56,
+   "bdays_to_unlock": 55,
    "position": "waiting"
   },
   {
@@ -4478,9 +4446,9 @@
    "unlock_date": "2027-03-24",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.643125,
-   "lock_adv_days": 76.704284,
+   "lock_adv_days": 75.052961,
    "entry_date": "2027-03-22",
-   "bdays_to_unlock": 58,
+   "bdays_to_unlock": 57,
    "position": "waiting"
   },
   {
@@ -4494,7 +4462,7 @@
    "lock_float": null,
    "lock_adv_days": null,
    "entry_date": "2027-03-24",
-   "bdays_to_unlock": 60,
+   "bdays_to_unlock": 59,
    "position": "waiting"
   },
   {
@@ -4506,9 +4474,9 @@
    "unlock_date": "2027-04-13",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.079811,
-   "lock_adv_days": 7.303452,
+   "lock_adv_days": 6.843742,
    "entry_date": "2027-04-09",
-   "bdays_to_unlock": 71,
+   "bdays_to_unlock": 70,
    "position": "waiting"
   },
   {
@@ -4520,9 +4488,9 @@
    "unlock_date": "2027-04-14",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.079156,
-   "lock_adv_days": 9.807405,
+   "lock_adv_days": 9.541425,
    "entry_date": "2027-04-12",
-   "bdays_to_unlock": 72,
+   "bdays_to_unlock": 71,
    "position": "waiting"
   },
   {
@@ -4534,9 +4502,9 @@
    "unlock_date": "2027-04-21",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.122221,
-   "lock_adv_days": 10.801926,
+   "lock_adv_days": 10.574441,
    "entry_date": "2027-04-19",
-   "bdays_to_unlock": 77,
+   "bdays_to_unlock": 76,
    "position": "waiting"
   },
   {
@@ -4548,9 +4516,9 @@
    "unlock_date": "2027-04-28",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 1.423976,
-   "lock_adv_days": 102.791783,
+   "lock_adv_days": 98.293703,
    "entry_date": "2027-04-26",
-   "bdays_to_unlock": 82,
+   "bdays_to_unlock": 81,
    "position": "waiting"
   },
   {
@@ -4562,9 +4530,9 @@
    "unlock_date": "2027-04-28",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.321128,
-   "lock_adv_days": 34.3164,
+   "lock_adv_days": 32.028915,
    "entry_date": "2027-04-26",
-   "bdays_to_unlock": 82,
+   "bdays_to_unlock": 81,
    "position": "waiting"
   },
   {
@@ -4576,9 +4544,9 @@
    "unlock_date": "2027-05-04",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.350255,
-   "lock_adv_days": 11.187083,
+   "lock_adv_days": 10.426605,
    "entry_date": "2027-04-30",
-   "bdays_to_unlock": 86,
+   "bdays_to_unlock": 85,
    "position": "waiting"
   },
   {
@@ -4592,7 +4560,7 @@
    "lock_float": null,
    "lock_adv_days": null,
    "entry_date": "2027-05-10",
-   "bdays_to_unlock": 92,
+   "bdays_to_unlock": 91,
    "position": "waiting"
   },
   {
@@ -4604,9 +4572,9 @@
    "unlock_date": "2027-05-12",
    "lockup_source": "180-day rule (verify)",
    "lock_float": 0.349585,
-   "lock_adv_days": 315.048838,
+   "lock_adv_days": 302.941077,
    "entry_date": "2027-05-10",
-   "bdays_to_unlock": 92,
+   "bdays_to_unlock": 91,
    "position": "waiting"
   }
  ]
